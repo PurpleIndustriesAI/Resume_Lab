@@ -1,6 +1,6 @@
 # Violet Relay Resume Lab | v0.4.1
 
-Evidence driven resume workshop for Purple Industries and Violet Relay. MIT licensed, zero external runtime dependencies, local-first, and integrated with Expedient Employment.
+Resume creation and evidence review for Purple Industries and Violet Relay. MIT licensed, with no external runtime dependencies. Runs locally and integrates with Expedient Employment.
 
 ## Complete generation workflow
 
@@ -47,3 +47,7 @@ Browse `/design-catalog.html` for 30 synthetic design previews. Read `docs/INTER
 
 ## Local humanizer
 Optional English wording suggestions with per-edit approval. Native-language review is required for other locales. See [security and integration gates](docs/HUMANIZER.md). No external humanizer is installed or enabled.
+
+## Engineering standards
+
+See [Engineering standards](AGENTS.md) for naming, direct verification, security and publication requirements.
