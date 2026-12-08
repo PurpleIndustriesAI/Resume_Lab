@@ -1,3 +1,9 @@
+# 0.4.2 | tailoring loop and git rules docs
+
+- Add docs/Tailoring_Loop.md. It describes the generic steps to tailor a resume for one posting.
+- Add docs/Git_Rules.md. It summarizes the Git Rules for this repository.
+- Bump the package version to 0.4.2.
+
 # 0.4.1 | local editorial suggestions
 
 - Add optional, bounded English phrase suggestions with protected terms and explicit per-edit consent.
