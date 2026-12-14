@@ -2,7 +2,7 @@
 
 ## Overview
 
-Violet Relay Resume Lab is a zero-dependency, local-first, evidence-driven resume workshop designed for Purple Industries and Violet Relay. This branch (`feature/resume-lab-v0.4.1`) delivers the verified v0.4.1 source package plus typed integration contracts for Expedient Employment and local Purple Industries hygiene tools.
+Violet Relay Resume Lab is a zero-dependency, offline, evidence-driven resume workshop designed for Purple Industries and Violet Relay. This branch (`feature/resume-lab-v0.4.1`) delivers the verified v0.4.1 source package plus typed integration contracts for Expedient Employment and local Purple Industries hygiene tools.
 
 ## Included Capabilities
 
