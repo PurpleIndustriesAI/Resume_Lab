@@ -1,6 +1,6 @@
-# Violet Relay Resume Lab | v0.4.1
+# Violet Relay Resume Lab
 
-Resume creation and evidence review for Purple Industries and Violet Relay. MIT licensed, with no external runtime dependencies. Runs locally and integrates with Expedient Employment.
+Resume creation and evidence review for Purple Industries and Violet Relay. MIT licensed, with no external runtime dependencies. A browser-based resume workspace with Expedient Employment integration.
 
 ## Complete generation workflow
 
@@ -8,7 +8,7 @@ Resume creation and evidence review for Purple Industries and Violet Relay. MIT 
 
 * High-resolution metadata-free PNG edition: [docs/assets/workflow-loop-diagram.png](docs/assets/workflow-loop-diagram.png)
 * Detailed HTML release notes: [docs/RELEASE-NOTES.html](docs/RELEASE-NOTES.html)
-* Integration guide (Expedient Employment, local Clean Laundry, local TurnItOut): [docs/INTEGRATION-NOTES.md](docs/INTEGRATION-NOTES.md)
+* Integration guide (Expedient Employment, Clean Laundry, TurnItOut): [docs/INTEGRATION-NOTES.md](docs/INTEGRATION-NOTES.md)
 
 ## Implemented
 - Static browser app with violet interface, responsive cards, subtle animated arc and reduced-motion handling.
@@ -37,7 +37,7 @@ Requires Node.js 22+. `npm test`; `npm start` serves only on loopback port 8787.
 7. `docs/INTAKE-AND-VOICE.md`, `docs/DESIGN.md`, `docs/ROADMAP.md`, `docs/USER-GUIDE.md` — experience and planned features.
 
 ## Status boundaries
-No live deployment or repository push has occurred. No access to live Violet Relay settings was established. No real provider account, LinkedIn profile API, document upload parser for PDF/DOCX, full duplex voice, model gateway, customer login, payment, job submission, cloud storage or commercial ATS is integrated. Implementation plans define the gates to add them. Never put real candidate data into this repository. A score is not a hiring prediction. See verification notes before any deployment.
+Live deployment and release verification remain outstanding. No access to live Violet Relay settings was established. No real provider account, LinkedIn profile API, document upload parser for PDF/DOCX, full duplex voice, model gateway, customer login, payment, job submission, cloud storage or commercial ATS is integrated. Implementation plans define the gates to add them. Never put real candidate data into this repository. A score is not a hiring prediction. See verification notes before any deployment.
 
 ## 0.3.0 review additions
 Browse `/design-catalog.html` for 30 synthetic design previews. Read `docs/INTERNATIONAL-AND-DESIGN.md` and `docs/ITERATIVE-APPLICATION.md` for multilingual market policies, cover letter tailoring, role seniority and bounded revision workflow. Locale and iteration helpers are tested; only continuous script lexical matching and the catalog link are integrated into the existing browser app. Full locale-aware generation, 30 DOCX/PDF designs, native language validation, automatic multiagent interview and continuous improvement service are not implemented. Existing prototype export formats remain unchanged. Source-only Git upload via FREECHAIN.md; no live deployment. Personal review drafts are separate and must not be committed.
@@ -45,8 +45,12 @@ Browse `/design-catalog.html` for 30 synthetic design previews. Read `docs/INTER
 ## 0.4 design and editorial review
 60 selectable design families, paired light/dark HTML exports, script-specific font fallbacks, 28 motif tokens, original role sample library under `examples/role-samples/`. Local editorial audit checks placeholders, template labels, repetitive language and controls without rewriting or removing provenance. Reviewed export requires internal score >=90 and all existing gates; draft remains available. See `docs/UPSTREAM-REVIEW.md`, `docs/ROLE-DESIGN-POLICIES.md`. No third-party code integrated; no external calls.
 
-## Local humanizer
+## Optional wording assistant
 Optional English wording suggestions with per-edit approval. Native-language review is required for other locales. See [security and integration gates](docs/HUMANIZER.md). No external humanizer is installed or enabled.
+
+## Release readiness
+
+Native desktop and mobile packages require platform-specific build, installation, functional and security verification before publication. The current browser implementation and documented integration capabilities do not establish native release readiness.
 
 ## Engineering standards
 
