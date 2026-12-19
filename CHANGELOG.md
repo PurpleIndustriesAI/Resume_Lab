@@ -1,3 +1,9 @@
+# 0.4.3 | postings without preferred skills
+
+- Score a posting that names mandatory skills but no preferred skill. That part is marked as not applicable and the other parts are scaled to 100. Before, such a posting could never get a score, whatever the review said.
+- Keep the release threshold of 90, every gate and the full proof of each mandatory skill as they were. A posting without a mandatory skill still gets no score.
+- Bring the engine version in line with the package version.
+
 # 0.4.2 | tailoring loop and git rules docs
 
 - Add docs/Tailoring_Loop.md. It describes the generic steps to tailor a resume for one posting.
