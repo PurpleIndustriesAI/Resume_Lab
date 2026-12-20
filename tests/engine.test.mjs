@@ -35,3 +35,29 @@ test('summary must match a whole public supported or verified statement',()=>{
     assert(!generate(j,{...profile,summary:statement+' Also managed sixteen teams.'}).includes('PROFESSIONAL SUMMARY'));
   }
 });
+
+import {designPortfolioDraft} from '../public/engine.mjs';
+const exampleDesign = {
+  job:{title:'Graphic Artist',requirements:[
+    {id:'r1',term:'print production',kind:'mandatory',evidenceIds:['print','private','unverified','restricted','unrelated']},
+    {id:'r2',term:'layout',kind:'preferred',evidenceIds:['layout']}]},
+  profile:{displayName:'Example Designer',blockedTerms:['Restricted word'],evidence:[
+    {id:'layout',statement:'Prepared a layout for a fictional class exercise.',terms:['layout'],publicSafe:true,status:'supported',category:'project'},
+    {id:'print',statement:'Prepared a print production proof for a sample booklet.',terms:['print production'],publicSafe:true,status:'verified',category:'project'},
+    {id:'private',statement:'Private print production example.',terms:['print production'],publicSafe:false,status:'verified',category:'project'},
+    {id:'unverified',statement:'Unverified print production example.',terms:['print production'],publicSafe:true,status:'unverified',category:'project'},
+    {id:'restricted',statement:'Restricted word in print production.',terms:['print production'],publicSafe:true,status:'verified',category:'project'},
+    {id:'unrelated',statement:'Sample woodworking project.',terms:['print production'],publicSafe:true,status:'verified',category:'project'}]}
+};
+test('design packet prioritizes mandatory evidence and keeps portfolio notes outside ATS resume',()=>{
+  const {job,profile}=exampleDesign;
+  const p=designPortfolioDraft(job,profile),r=generate(job,profile);
+  assert.ok(p.indexOf('1. Prepared a print')>=0 && p.indexOf('2. Prepared a layout')>0);
+  assert.ok(r.indexOf('Prepared a print')<r.indexOf('Prepared a layout'));
+  for(const v of [p,r])for(const bad of ['Restricted word','Private print','Unverified print','woodworking'])assert.ok(!v.includes(bad));
+  assert.ok(!r.includes('PORTFOLIO SELECTION')&&!r.includes('Before sharing'));
+});
+test('design packet reports missing evidence without inventing work and is absent for other roles',()=>{
+  assert.equal(designPortfolioDraft({...exampleDesign.job,title:'Electrician'},exampleDesign.profile),'');
+  assert.match(designPortfolioDraft({...exampleDesign.job,requirements:[]},exampleDesign.profile),/No approved project/);
+});

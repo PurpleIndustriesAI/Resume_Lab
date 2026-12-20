@@ -59,3 +59,5 @@ See [Engineering standards](AGENTS.md) for naming, direct verification, security
 ## Resume evidence index
 
 [Generation, privacy gates, tests and mind map](docs/ATS_Evidence_Index.html)
+
+Graphic artist and design applications: [ATS resume and portfolio companion guide](docs/ATS_Evidence_Index.html#design). Generate a draft from the exact job and approved evidence to see separate portfolio selection notes. No samples or client details are invented.
