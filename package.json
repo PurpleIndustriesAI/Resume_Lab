@@ -15,5 +15,18 @@
   },
   "engines": {
     "node": ">=22"
-  }
+  },
+  "files": [
+    "cli_anything/resume_lab/cli.mjs",
+    "examples/job.json",
+    "examples/profile.json",
+    "integration/core-cli.mjs",
+    "integration/expedient-bridge.mjs",
+    "integration/rust-bridge.mjs",
+    "public",
+    "schemas/core-envelope.schema.json",
+    "scripts/serve.mjs",
+    "docs/assets/workflow-loop-diagram.svg",
+    "docs/assets/workflow-loop-diagram.png"
+  ]
 }

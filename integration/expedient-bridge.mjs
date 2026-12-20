@@ -2,7 +2,10 @@
 // plus declarative opt-in local descriptors for Clean Laundry and TurnItOut release hygiene.
 // Zero network calls, zero external dependencies, zero shell execution, zero proprietary code.
 
+import { createRequire } from 'node:module';
 import { dispatch } from './core-cli.mjs';
+
+const { version } = createRequire(import.meta.url)('../package.json');
 
 export const HYGIENE_CONTRACTS = Object.freeze({
   humanizer: {
@@ -40,7 +43,7 @@ export function dispatchExpedient(req) {
       status: 'OK',
       result: {
         name: 'violet-relay-resume-lab',
-        version: '0.4.1',
+        version,
         contracts: HYGIENE_CONTRACTS,
       },
       sideEffects: false,

@@ -3,13 +3,16 @@
 
 import { readFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
+import { createRequire } from 'node:module';
 import { dispatchExpedient, HYGIENE_CONTRACTS } from '../../integration/expedient-bridge.mjs';
 import { rustStatus } from '../../integration/rust-bridge.mjs';
+
+const { version } = createRequire(import.meta.url)('../../package.json');
 
 export const MANIFEST = Object.freeze({
   schema: 1,
   name: 'cli-anything-resume-lab',
-  version: '0.4.1',
+  version,
   application: 'Violet Relay Resume Lab',
   license: 'MIT',
   network: false,
@@ -99,7 +102,16 @@ export function runArgv(argv) {
       const profile = JSON.parse(readFileSync(flags.profile, 'utf8'));
       const payload = { job, profile };
       if (cmd === 'evaluate') {
-        payload.resume = flags.resume ? readFileSync(flags.resume, 'utf8') : dispatchExpedient({ version: 1, requestId: 'gen', operation: 'generate', payload }).result.text;
+        if (flags.resume) {
+          if (typeof flags.resume !== 'string') throw new Error('--resume requires a file path.');
+          payload.resume = readFileSync(flags.resume, 'utf8');
+        } else {
+          const generated = dispatchExpedient({ version: 1, requestId: 'gen', operation: 'generate', payload });
+          if (generated.status !== 'OK' || typeof generated.result !== 'string' || !generated.result.trim()) {
+            throw new Error('No generated résumé text was available to evaluate.');
+          }
+          payload.resume = generated.result;
+        }
         payload.review = { approved: Boolean(flags.approved) };
       }
       const res = dispatchExpedient({ version: 1, requestId: `cli-${cmd}`, operation: cmd, payload });
