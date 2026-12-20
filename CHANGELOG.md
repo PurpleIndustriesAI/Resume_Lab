@@ -1,6 +1,7 @@
 # 0.4.3 | postings without preferred skills
 
 - Evaluate the actual generated draft when the CLI runs without a résumé file. The approval gates and manual review requirements are unchanged.
+- Serve the wording assistant module needed to load the browser workspace. Check the full browser module chain on the loopback server.
 - Report the same package version in both CLI description endpoints. Limit the portable package to the runtime, fictional fixtures and diagram; the source manifest is not shipped as a package checksum.
 
 - Score a posting that names mandatory skills but no preferred skill. That part is marked as not applicable and the other parts are scaled to 100. Before, such a posting could never get a score, whatever the review said.
