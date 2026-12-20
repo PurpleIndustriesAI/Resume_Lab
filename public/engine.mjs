@@ -22,11 +22,33 @@ export function validate(job, profile) {
   for(const g of arr(job.gates)){if(!str(g.name)||!states.includes(g.status))throw Error('Invalid gate.');}
   return true;
 }
+// Design packets are assembled from evidence, never invented descriptions or URLs.
+function designRows(job, profile) {
+  if (!(job.roleFamily === 'graphic-design' || /\b(?:graphic (?:artist|design(?:er)?)|visual designer|brand designer|editorial designer|motion (?:graphics )?designer|production artist|illustrator)\b/i.test(str(job.title)))) return null;
+  const rows=[];
+  for(const [i,e] of profile.evidence.entries()) {
+    if (!e.publicSafe || !['verified','supported'].includes(e.status) || !['project','portfolio'].includes(e.category)) continue;
+    if (arr(profile.blockedTerms).some(t=>str(t)&&phrase(e.statement,t))) continue;
+    const requirements=job.requirements.filter(r=>r.evidenceIds.includes(e.id)&&e.terms.some(t=>phrase(t,r.term))&&phrase(e.statement,r.term));
+    if(!requirements.length) continue;
+    rows.push({i,e,required:requirements.filter(r=>r.kind==='mandatory').length,preferred:requirements.filter(r=>r.kind==='preferred').length});
+  }
+  return rows.sort((a,b)=>b.required-a.required||b.preferred-a.preferred||a.i-b.i);
+}
+export function designPortfolioDraft(job,profile) {
+  validate(job,profile);
+  const rows=designRows(job,profile);
+  if(rows===null)return '';
+  if(!rows.length)return 'No approved project evidence matches this design brief. Add a shareable work sample with your contribution before sending a portfolio.';
+  return ['PORTFOLIO SELECTION FOR OWNER REVIEW', ...rows.slice(0,3).map((r,i)=>String(i+1)+'. '+r.e.statement), '', 'Before sharing: confirm your contribution, the publication rights, and the actual sample for each project. No artwork or links have been verified or included.'].join('\n');
+}
 export function generate(job, profile){
   validate(job,profile);
   const allowed = profile.evidence.filter(e=>e.publicSafe && ['verified','supported'].includes(e.status));
   const wanted = new Set(job.requirements.flatMap(r=>r.evidenceIds));
-  const chosen = allowed.filter(e=>wanted.has(e.id));
+  const design = designRows(job,profile);
+  const matches = allowed.filter(e=>wanted.has(e.id));
+  const chosen = design===null ? matches : [...design.map(r=>r.e), ...matches.filter(e=>!['project','portfolio'].includes(e.category)&&!arr(profile.blockedTerms).some(t=>str(t)&&phrase(e.statement,t)))];
   // A profile introduction is a draft, not evidence. Require one whole approved
   // statement rather than inferring truth from a substring or keyword overlap.
   const proposed = str(profile.summary);
