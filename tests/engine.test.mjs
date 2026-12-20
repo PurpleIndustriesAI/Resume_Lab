@@ -21,3 +21,17 @@ test('hidden control characters block final review',()=>{const r=evaluate(j,p,ge
 test('denylist detects zero width obfuscation',()=>{const r=evaluate(j,p,generate(j,p)+' SECRET\u200b DEMO',review);assert.equal(r.blockedTermsFound.length,1);assert(!r.readyForHumanApproval);});
 test('low score blocks reviewed export despite passed gates',()=>{const r=evaluate(j,p,generate(j,p),{...review,relevance:0});assert.equal(r.score,80);assert.equal(r.readyForHumanApproval,false);assert(r.reasons.some(x=>x.includes('threshold')));});
 test('editorial placeholder blocks reviewed export',()=>{const r=evaluate(j,p,generate(j,p)+'\n[insert result]',review);assert(!r.readyForHumanApproval);assert(r.editorial.blocked);});
+
+test('summary cannot add unsupported credentials to a generated draft',()=>{
+  const text=generate(j,{...p,summary:'Licensed test pilot with twelve years of service.'});
+  assert(!text.includes('Licensed test pilot')); assert(!text.includes('PROFESSIONAL SUMMARY'));
+  assert(text.includes(p.evidence[0].statement));
+});
+test('summary must match a whole public supported or verified statement',()=>{
+  const statement='Reviewed the demonstration log.';
+  for(const [status,publicSafe,expected] of [['verified',true,true],['supported',true,true],['partial',true,false],['unverified',true,false],['verified',false,false]]){
+    const profile={...p,summary:statement,evidence:[...p.evidence,{id:'summary1',statement,status,publicSafe,terms:[]}]};
+    assert.equal(generate(j,profile).includes('PROFESSIONAL SUMMARY'),expected);
+    assert(!generate(j,{...profile,summary:statement+' Also managed sixteen teams.'}).includes('PROFESSIONAL SUMMARY'));
+  }
+});
