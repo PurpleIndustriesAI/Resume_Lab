@@ -50,6 +50,8 @@ Optional English wording suggestions with per-edit approval. Native-language rev
 
 ## Release readiness
 
+The portable npm package contains the CLI, browser files and fictional examples. It requires Node.js 22 or newer and does not install native Rust acceleration. From a verified source checkout, inspect the package contents with `npm pack --dry-run --ignore-scripts --offline`. Install the resulting archive in a clean test directory, generate a draft from the fictional examples, and compare evaluation with and without an explicit generated draft. The reports must match. Run the source tests and record native Windows, macOS and Linux install results before claiming support on all three. This archive is not a desktop installer.
+
 Native desktop and mobile packages require platform-specific build, installation, functional and security verification before publication. The current browser implementation and documented integration capabilities do not establish native release readiness.
 
 ## Engineering standards

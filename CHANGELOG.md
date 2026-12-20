@@ -1,5 +1,8 @@
 # 0.4.3 | postings without preferred skills
 
+- Evaluate the actual generated draft when the CLI runs without a résumé file. The approval gates and manual review requirements are unchanged.
+- Report the same package version in both CLI description endpoints. Limit the portable package to the runtime, fictional fixtures and diagram; the source manifest is not shipped as a package checksum.
+
 - Score a posting that names mandatory skills but no preferred skill. That part is marked as not applicable and the other parts are scaled to 100. Before, such a posting could never get a score, whatever the review said.
 - Keep the release threshold of 90, every gate and the full proof of each mandatory skill as they were. A posting without a mandatory skill still gets no score.
 - Bring the engine version in line with the package version.

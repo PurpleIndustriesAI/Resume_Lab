@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { dirname, join } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmdirSync, unlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { MANIFEST, runArgv } from '../cli_anything/resume_lab/cli.mjs';
 import { dispatchExpedient } from '../integration/expedient-bridge.mjs';
@@ -13,6 +16,9 @@ test('CLI-Anything describe and status report clean local configuration', () => 
   assert.equal(desc.code, 0);
   assert.equal(desc.payload.name, MANIFEST.name);
   assert.equal(desc.payload.license, 'MIT');
+  const { version } = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
+  assert.equal(desc.payload.version, version);
+  assert.equal(dispatchExpedient({ version: 1, requestId: 'version', operation: 'describe' }).result.version, version);
 
   const st = runArgv(['status']);
   assert.equal(st.code, 0);
@@ -48,4 +54,30 @@ test('Expedient bridge describe and Rust bridge status work cleanly', () => {
   assert.deepEqual(jsCountProtectedTerms('Python and python', ['Python', 'python']), [1, 1]);
   const rs = rustStatus();
   assert.equal(rs.fallback, 'pure_js');
+});
+
+test('CLI entry point evaluates the generated draft when no résumé file is provided', (t) => {
+  const cli = join(ROOT, 'cli_anything', 'resume_lab', 'cli.mjs');
+  const common = ['--job', join(ROOT, 'examples', 'job.json'), '--profile', join(ROOT, 'examples', 'profile.json')];
+  function run(command, ...extra) {
+    const output = spawnSync(process.execPath, [cli, command, ...common, ...extra], { encoding: 'utf8' });
+    assert.equal(output.status, 0, output.stderr || output.stdout);
+    const { ok, envelope } = JSON.parse(output.stdout);
+    assert.equal(ok, true);
+    assert.equal(envelope.status, 'OK');
+    assert.equal(envelope.sideEffects, false);
+    return envelope.result;
+  }
+  const text = run('generate');
+  const fixtureDir = mkdtempSync(join(tmpdir(), 'resume-lab-test-'));
+  const resumeFile = join(fixtureDir, 'fictional.txt');
+  writeFileSync(resumeFile, text);
+  t.after(() => { unlinkSync(resumeFile); rmdirSync(fixtureDir); });
+  const evaluated = run('evaluate');
+  assert.deepEqual(evaluated, run('evaluate', '--resume', resumeFile));
+  assert.equal(evaluated.matrix.find((row) => row.term === 'AWS Lambda').exactMatch, true);
+  assert.ok(evaluated.rows.find((row) => row.name === 'Document parsing').points > 0);
+  assert.equal(evaluated.gateStatus, 'CONDITIONAL');
+  assert.equal(evaluated.score, null);
+  assert.equal(evaluated.readyForHumanApproval, false);
 });
