@@ -27,7 +27,11 @@ export function generate(job, profile){
   const allowed = profile.evidence.filter(e=>e.publicSafe && ['verified','supported'].includes(e.status));
   const wanted = new Set(job.requirements.flatMap(r=>r.evidenceIds));
   const chosen = allowed.filter(e=>wanted.has(e.id));
-  const blocks = [str(profile.displayName)||'Applicant', str(job.title)||'Target role', str(profile.contact), 'PROFESSIONAL SUMMARY',str(profile.summary), 'EXPERIENCE AND SELECTED PROJECTS', ...chosen.filter(e=>e.category!=='credential').map(e=>'• '+e.statement), 'EDUCATION AND CREDENTIALS', ...allowed.filter(e=>e.category==='credential').map(e=>'• '+e.statement)];
+  // A profile introduction is a draft, not evidence. Require one whole approved
+  // statement rather than inferring truth from a substring or keyword overlap.
+  const proposed = str(profile.summary);
+  const summary = proposed && allowed.find(e=>str(e.statement)===proposed);
+  const blocks = [str(profile.displayName)||'Applicant', str(job.title)||'Target role', str(profile.contact), ...(summary?['PROFESSIONAL SUMMARY',str(summary.statement)]:[]), 'EXPERIENCE AND SELECTED PROJECTS', ...chosen.filter(e=>e.category!=='credential').map(e=>'• '+e.statement), 'EDUCATION AND CREDENTIALS', ...allowed.filter(e=>e.category==='credential').map(e=>'• '+e.statement)];
   return blocks.filter(Boolean).join('\n');
 }
 export function evaluate(job,profile,resume,review={}){
@@ -43,7 +47,7 @@ export function evaluate(job,profile,resume,review={}){
   const forbidden=arr(profile.blockedTerms).filter(t=>str(t)&&phrase(cleaned,t));
   const gateList=arr(job.gates);const gates=gateList.length?gateList:[{name:'Mandatory eligibility review',status:'unknown'}];
   const gateStatus=gates.some(g=>g.status==='fail')?'NOT SATISFIED':gates.some(g=>g.status==='unknown'||!str(g.reason))?'CONDITIONAL':'PASS';
-  const headings=['PROFESSIONAL SUMMARY','EXPERIENCE AND SELECTED PROJECTS','EDUCATION AND CREDENTIALS'];
+  const headings=['EXPERIENCE AND SELECTED PROJECTS','EDUCATION AND CREDENTIALS'];
   const structural=headings.every(h=>resume.includes(h))&&resume.length>150;
   const assess=(x,max)=>Number.isFinite(x)?Math.min(max,Math.max(0,x)):null;
   const mean=kind=>{const a=matrix.filter(r=>r.kind===kind);return a.length?a.reduce((s,r)=>s+r.credit,0)/a.length:null;};

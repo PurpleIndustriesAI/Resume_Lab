@@ -55,3 +55,7 @@ Native desktop and mobile packages require platform-specific build, installation
 ## Engineering standards
 
 See [Engineering standards](AGENTS.md) for naming, direct verification, security and publication requirements.
+
+## Resume evidence index
+
+[Generation, privacy gates, tests and mind map](docs/ATS_Evidence_Index.html)
