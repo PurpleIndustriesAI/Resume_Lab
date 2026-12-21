@@ -1,12 +1,12 @@
 # Changelog
 
-## Unreleased | source security review
+## 0.4.4 | source security
 
 * Preserve imported text as untrusted data. Keep source instructions separate from policy, show advisory flags, and preserve valid employer requirements.
 * Keep hidden or unverified extracts out of optional model input unless an independent renderer confirms the exact visible text. Known hidden text remains ineligible for approved evidence.
 * Accept only exact approved statements in the optional model response. Scores, eligibility and outbound actions remain outside that response contract.
 * Validate typed intake through the browser and Command Core adapter. Restore the static humanizer module route used by the app.
-* Add the source security runbook, Qwen 4 35B instructions, tagged HTML index, mind map and LLM wiki. No provider, PDF or DOCX parser, browser automation, deployment or release artifact is added.
+* Add the source security runbook, Qwen 4 35B instructions, tagged HTML index, mind map and LLM wiki. Adds a reproducible source ZIP builder and corrects the asynchronous browser smoke test. No provider, PDF or DOCX parser, outbound browser automation, native installer or deployment is added.
 
 See [current patch notes](docs/RELEASE-NOTES.html) and [verification](VERIFICATION.md#source-security-review).
 

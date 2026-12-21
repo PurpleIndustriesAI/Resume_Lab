@@ -2,16 +2,16 @@
 
 ## Source security review
 
-Reviewed against source base `f4efd891477324fdf94beb706c707633738e1650`. The package remains version 0.4.3 while this change is under source review.
+Reviewed against source base `f4efd891477324fdf94beb706c707633738e1650`. The 0.4.4 source distribution contains the tested browser and CLI changes and an updated smoke test.
 
 | Check | Result |
 | --- | --- |
-| Node test suite | 294 passed, including eight source boundary tests |
+| Node test suite | 295 passed, including eight source boundary tests and release version alignment |
 | Loopback app and CLI | 13 browser module paths resolved on loopback. Unsupported HTTP writes and CLI operations were rejected. |
 | Generated catalog | Index and mind map regenerate exactly. Relative catalog links, Markdown destinations and tracked file hashes were checked. |
 | Repository privacy scan | Built in scan passed on the review checkout. The new diff was also reviewed for credentials, applicant data and private workspace paths. |
 
-No interactive Chromium acceptance, native platform install, provider call, third party ATS comparison or deployment. All new fixtures are fictional. The app has no HTML/CSS visibility engine and does not open submitted links. The optional model contract has no installed caller.
+The prior exact review revision f568707875e4cb3d9e415e627f6c715cc8b44c3b passed Windows x64 Chrome 159 and Playwright 1.58 with fictional input, text and DOCX export, edit invalidation, responsive width, accessible source status, and no offsite requests. The timed wait for binary rejection fixed the separate test race and is now tracked. No native platform install, provider call, third party ATS comparison or deployment. All new fixtures are fictional. The app has no HTML/CSS visibility engine and does not open submitted links. The optional model contract has no installed caller.
 
 See [patch notes](docs/RELEASE-NOTES.html) and [runbook including Qwen 4 35B](docs/SOURCE_SECURITY.md).
 

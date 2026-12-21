@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { dirname, join } from 'node:path';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { MANIFEST, runArgv } from '../cli_anything/resume_lab/cli.mjs';
 import { dispatchExpedient } from '../integration/expedient-bridge.mjs';
@@ -48,4 +49,12 @@ test('Expedient bridge describe and Rust bridge status work cleanly', () => {
   assert.deepEqual(jsCountProtectedTerms('Python and python', ['Python', 'python']), [1, 1]);
   const rs = rustStatus();
   assert.equal(rs.fallback, 'pure_js');
+});
+
+test('Source distribution version matches CLI, bridge and rendered app label', () => {
+  const v = JSON.parse(readFileSync(join(ROOT,'package.json'),'utf8')).version;
+  assert.equal(runArgv(['describe']).payload.version, v);
+  assert.equal(runArgv(['status']).payload.version, v);
+  assert.equal(dispatchExpedient({version:1,operation:'describe'}).result.version,v);
+  assert.ok(readFileSync(join(ROOT,'public/index.html'),'utf8').includes('>Resume Lab ' + v + '</span>'));
 });

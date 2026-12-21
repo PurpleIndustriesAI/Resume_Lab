@@ -6,6 +6,7 @@ Resume creation and evidence review for Purple Industries and Violet Relay. MIT 
 
 * [Indexed table of contents](docs/INDEX.html), [mind map](docs/MINDMAP.html) and [LLM wiki](docs/LLM_WIKI.md)
 * [Changelog](CHANGELOG.md), [patch notes](docs/RELEASE-NOTES.html) and [test receipts](VERIFICATION.md)
+* [Build, verify and run the 0.4.4 source ZIP](docs/SOURCE_RELEASE.md)
 * [Source security limits and Qwen 4 35B instructions](docs/SOURCE_SECURITY.md)
 
 ## Complete generation workflow

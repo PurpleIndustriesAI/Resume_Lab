@@ -5,11 +5,12 @@ import { readFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { dispatchExpedient, HYGIENE_CONTRACTS } from '../../integration/expedient-bridge.mjs';
 import { rustStatus } from '../../integration/rust-bridge.mjs';
+import { VERSION } from '../../public/engine.mjs';
 
 export const MANIFEST = Object.freeze({
   schema: 1,
   name: 'cli-anything-resume-lab',
-  version: '0.4.1',
+  version: VERSION,
   application: 'Violet Relay Resume Lab',
   license: 'MIT',
   network: false,

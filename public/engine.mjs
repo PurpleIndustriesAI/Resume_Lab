@@ -1,7 +1,7 @@
 import {auditText} from './final-review.mjs';
 import {releasableEvidence,summarizeInputWarnings} from './source-boundary.mjs'; // Astra 6.2
 import {exactSignal} from './locale-policy.mjs';
-export const VERSION = '0.4.3';
+export const VERSION = '0.4.4';
 const levels = {verified:1, supported:0.75, partial:0.4, transferable:0.25, unverified:0, 'not-satisfied':0};
 const states = ['pass','fail','unknown'];
 const str = (x) => typeof x === 'string' ? x.trim() : '';
