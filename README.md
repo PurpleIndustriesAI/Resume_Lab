@@ -2,6 +2,12 @@
 
 Resume creation and evidence review for Purple Industries and Violet Relay. MIT licensed, with no external runtime dependencies. A browser-based resume workspace with Expedient Employment integration.
 
+## Start with the repository map
+
+* [Indexed table of contents](docs/INDEX.html), [mind map](docs/MINDMAP.html) and [LLM wiki](docs/LLM_WIKI.md)
+* [Changelog](CHANGELOG.md), [patch notes](docs/RELEASE-NOTES.html) and [test receipts](VERIFICATION.md)
+* [Source security limits and Qwen 4 35B instructions](docs/SOURCE_SECURITY.md)
+
 ## Complete generation workflow
 
 ![Violet Relay Resume Lab complete generation workflow](docs/assets/workflow-loop-diagram.svg)
@@ -18,11 +24,13 @@ Resume creation and evidence review for Purple Industries and Violet Relay. MIT 
 - Bounded stdin/stdout Command Core & Expedient Employment adapters (`integration/core-cli.mjs`, `integration/expedient-bridge.mjs`) for `describe`, `propose`, `map`, `generate`, `evaluate`, and `humanize-preview`. No network, subprocess execution, credentials, or automatic submission.
 - **Rust-Anything acceleration (`rust/rl_fast/`):** zero-`unsafe` (`#![forbid(unsafe_code)]`), zero-dependency Rust crate accelerating lexical normalization, phrase matching, and protected-term checks with 100% JS parity verification (`node scripts/rust-anything-verify.mjs`) and transparent pure-JS fallback.
 - **CLI-Anything agent harness (`cli_anything/resume_lab/cli.mjs`):** machine-readable `describe`, compact `--json` output, and interactive REPL (`node cli_anything/resume_lab/cli.mjs`).
-- **Security & PII gate (`scripts/security-pii-audit.mjs`):** automated pre-publish scan confirming zero personal data, credentials, or local user paths.
+- **Security & PII gate (`scripts/security-pii-audit.mjs`):** automated scan for several classes of personal data, credentials and local user paths. A passing scan does not prove all sensitive data is absent.
 
 ## License
 
 MIT License. See [LICENSE](LICENSE).
+
+[Source security index](docs/INDEX.html) · [Mind map](docs/MINDMAP.html) · [LLM wiki](docs/LLM_WIKI.md)
 
 ## Start (for authorized developer, NOT Freechain upload task)
 Requires Node.js 22+. `npm test`; `npm start` serves only on loopback port 8787. Open http://127.0.0.1:8787. Use fictional data first. Browser test: `python scripts/browser-test.py` requires installed Playwright and Chromium; never override an administrator denial. See `VERIFICATION.md` for actual results.
