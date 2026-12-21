@@ -1,64 +1,25 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Violet Relay Resume Lab v0.4.1 — Developer Release &amp; Integration Notes</title>
-<style>
-  :root { --bg: #111019; --card: #1a1827; --border: #2e2a45; --text: #eeeafc; --muted: #a59ec4; --accent: #a78bfa; --ok: #6ee7b7; }
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 36px 24px 64px; }
-  h1 { margin: 0 0 8px; font-size: 30px; }
-  h2 { margin: 30px 0 12px; font-size: 19px; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 6px; }
-  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-  .pill { background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 4px 10px; font-size: 12px; color: var(--ok); font-weight: 600; }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 14px 0; }
-  table { width: 100%; border-collapse: collapse; background: var(--card); margin: 12px 0; }
-  th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; font-size: 14px; }
-  th { color: var(--accent); }
-  code { background: #26223a; padding: 2px 6px; border-radius: 4px; font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
-</style>
-</head>
-<body>
-<div class="wrap">
-  <div class="pills">
-    <span class="pill">v0.4.1 Public MIT Release</span>
-    <span class="pill">83 / 83 SHA256 Matched</span>
-    <span class="pill">Zero Unsafe Rust Accelerated</span>
-    <span class="pill">CLI Anything Enabled</span>
-    <span class="pill">Zero External Dependencies</span>
-  </div>
-  <h1>Violet Relay Resume Lab</h1>
-  <p style="color:var(--muted)">Evidence driven resume workshop for Purple Industries and Violet Relay, MIT licensed and integrated with Expedient Employment and local Crew hygiene contracts.</p>
-
-  <h2>Complete Generation Workflow</h2>
-  <div class="card" style="text-align:center">
-    <img src="assets/workflow-loop-diagram.svg" alt="Violet Relay Resume Lab complete generation workflow loop diagram" style="max-width:100%;height:auto;border-radius:12px;">
-  </div>
-
-  <h2>Verification Summary</h2>
-  <table>
-    <thead><tr><th>Check</th><th>Result</th><th>Scope</th></tr></thead>
-    <tbody>
-      <tr><td><code>MANIFEST.sha256</code> integrity</td><td>83 / 83 matched (0 mismatches, 0 missing)</td><td>Every file in the supplied v0.4.1 review archive</td></tr>
-      <tr><td>PII &amp; credential scan</td><td>0 findings</td><td>All 84 archive files inspected for personal names, emails, paths, keys, and SSNs</td></tr>
-      <tr><td>Local humanizer boundary</td><td>Enabled (local rule based only)</td><td><code>public/humanizer.mjs</code>; external proprietary Turnitout SaaS remains strictly disabled</td></tr>
-      <tr><td>Local hygiene adapters</td><td>Typed contracts added</td><td>Opt in local Clean Laundry image/text hygiene + local TurnItOut SHA256 release gate + Expedient Employment stdin/stdout bridge</td></tr>
-    </tbody>
-  </table>
-
-  <h2>Integration Map</h2>
-  <div class="card">
-    <ul>
-      <li><strong>Expedient Employment bridge:</strong> <code>integration/expedient-bridge.mjs</code> wraps <code>integration/core-cli.mjs</code> with <code>describe</code>, <code>propose</code>, <code>map</code>, <code>generate</code>, <code>evaluate</code>, and <code>humanize-preview</code>.</li>
-      <li><strong>Clean Laundry contract:</strong> local Crew CLI post generation cleanup for visual assets (EXIF/C2PA/metadata removal) and conservative Unicode hygiene without overwriting originals.</li>
-      <li><strong>TurnItOut contract:</strong> local Crew hash verified release receipt check prior to outbound asset transfer. Zero remote API calls.</li>
-    </ul>
-  </div>
-
-  <h2>Scope Boundaries Preserved</h2>
-  <p>No dependencies were installed locally, no Cloudflare Workers or DNS records were modified, no external models were called, and no software license was assigned without owner sign off.</p>
-</div>
-</body>
-</html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Resume Lab patch notes</title></head>
+<body><main>
+<h1>Resume Lab patch notes</h1>
+<p>Source review for version 0.4.3. Not a published release, installer or deployment.</p>
+<p>Source patch model: Astra 6.2. Base: <code>f4efd891477324fdf94beb706c707633738e1650</code>.</p>
+<nav aria-label="Contents"><p><a href="#changes">Changes</a> | <a href="#verification">Verification</a> | <a href="#limits">Limits</a> | <a href="#history">History</a></p></nav>
+<h2 id="changes">Changes</h2>
+<ul>
+<li>Imported resumes, job postings and extracted notes remain untrusted data. Warning cues do not alter ATS scoring or erase valid employer requirements.</li>
+<li>Known hidden spans cannot be approved. Before optional model use, a trusted renderer must confirm that the exact segment was visible. A source cannot vouch for itself.</li>
+<li>Optional model proposals can only point to exact approved statements. They cannot assign scores, claim eligibility, authorize actions, open links, or submit a resume.</li>
+<li>The browser and CLI share bounded intake behavior. The development server now serves the humanizer module that the app imports.</li>
+</ul>
+<h2 id="verification">Verification</h2>
+<p>294 Node tests passed, including eight new defensive fixtures. The loopback check resolved 13 scripts and rejected unsupported HTTP and CLI actions. See <a href="../VERIFICATION.md#source-security-review">the precise test scope and limitations</a>.</p>
+<h2 id="limits">Limits</h2>
+<p>No automatic HTML, CSS, OCR, PDF or DOCX extraction was added. Interactive browser acceptance and native packaging remain unverified. There is no live model integration, application submission or deployment in this patch. Pattern warnings cannot certify the source.</p>
+<p><a href="SOURCE_SECURITY.md">Security runbook and Qwen 4 35B instructions</a> | <a href="INDEX.html">Table of contents</a> | <a href="MINDMAP.html">Mind map</a> | <a href="LLM_WIKI.md">LLM wiki</a></p>
+<h2 id="history">History</h2>
+<p>See the <a href="../CHANGELOG.md">changelog</a> for prior 0.4.3, 0.4.2 and 0.4.1 entries. The previous 83 file archive count applied to a historical 0.4.1 archive, not this tree.</p>
+</main></body></html>

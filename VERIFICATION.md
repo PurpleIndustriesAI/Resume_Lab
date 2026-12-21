@@ -1,4 +1,21 @@
-# Verification | 0.4.1 review
+# Verification
+
+## Source security review
+
+Reviewed against source base `f4efd891477324fdf94beb706c707633738e1650`. The package remains version 0.4.3 while this change is under source review.
+
+| Check | Result |
+| --- | --- |
+| Node test suite | 294 passed, including eight source boundary tests |
+| Loopback app and CLI | 13 browser module paths resolved on loopback. Unsupported HTTP writes and CLI operations were rejected. |
+| Generated catalog | Index and mind map regenerate exactly. Relative catalog links, Markdown destinations and tracked file hashes were checked. |
+| Repository privacy scan | Built in scan passed on the review checkout. The new diff was also reviewed for credentials, applicant data and private workspace paths. |
+
+No interactive Chromium acceptance, native platform install, provider call, third party ATS comparison or deployment. All new fixtures are fictional. The app has no HTML/CSS visibility engine and does not open submitted links. The optional model contract has no installed caller.
+
+See [patch notes](docs/RELEASE-NOTES.html) and [runbook including Qwen 4 35B](docs/SOURCE_SECURITY.md).
+
+## Historical 0.4.1 review
 
 Executed 2026-12-05: `npm test` passed 280/280 (259 existing and 21 new tests). JavaScript syntax checks passed for app and humanizer. Command Core preview smoke test returned the expected local suggestion. No new dependencies or network code were added. The tests cover protected term creation and removal, combined edits, explicit approval, bounded suggestions, unsupported locales, links, quoted text, disclosures and rejected arbitrary operations. The combined-edit test fixture was corrected after an initial failed assertion because one of its individual edits was already rejected. The final test verifies that two individually allowed edits together are rejected if they create a protected phrase. No commercial ATS, browser E2E, real applicant processing or third-party executable audit was performed for this release. Turnitout is not installed or activated; its proprietary license was reviewed and its security claims remain unverified. Browser preview and approval controls are implemented but require E2E validation. Local automatic suggestions support English only; no native-language editing quality is claimed.
 
