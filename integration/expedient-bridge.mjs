@@ -3,6 +3,7 @@
 // Zero network calls, zero external dependencies, zero shell execution, zero proprietary code.
 
 import { dispatch } from './core-cli.mjs';
+import { VERSION } from '../public/engine.mjs';
 
 export const HYGIENE_CONTRACTS = Object.freeze({
   humanizer: {
@@ -40,7 +41,7 @@ export function dispatchExpedient(req) {
       status: 'OK',
       result: {
         name: 'violet-relay-resume-lab',
-        version: '0.4.1',
+        version: VERSION,
         contracts: HYGIENE_CONTRACTS,
       },
       sideEffects: false,

@@ -16,6 +16,7 @@ Use this page to index repository documentation only. Do not ingest real profile
 * [Generation and ATS](GENERATION-AND-ATS.md): deterministic rubric and manual verification. No official ATS score.
 * [Intake and voice](INTAKE-AND-VOICE.md), [design](DESIGN.md) and [editorial checks](HUMANIZER.md): input, layouts and human approval.
 * [Command Core](COMMAND-CORE.md), [integration notes](INTEGRATION-NOTES.md) and [deployment policy](DEPLOYMENT.md): typed extension points and gated external systems, not live integrations.
+* [Source ZIP build and verification](SOURCE_RELEASE.md): supported package format, exact Git provenance and unverified platforms.
 * [Patch notes](RELEASE-NOTES.html), [changelog](../CHANGELOG.md) and [verification](../VERIFICATION.md): current source review, historical notes and native test gaps.
 * [Source and policy index](INDEX.html): categorized links and tags.
 * [Source and policy mind map](MINDMAP.html): related code, constraints and tests.

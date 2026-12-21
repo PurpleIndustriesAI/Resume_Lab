@@ -2,10 +2,10 @@
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Resume Lab patch notes</title></head>
+<title>Resume Lab 0.4.4 patch notes</title></head>
 <body><main>
-<h1>Resume Lab patch notes</h1>
-<p>Source review for version 0.4.3. Not a published release, installer or deployment.</p>
+<h1>Resume Lab 0.4.4 patch notes</h1>
+<p>Source distribution only. No native installer or deployment.</p>
 <p>Source patch model: Astra 6.2. Base: <code>f4efd891477324fdf94beb706c707633738e1650</code>.</p>
 <nav aria-label="Contents"><p><a href="#changes">Changes</a> | <a href="#verification">Verification</a> | <a href="#limits">Limits</a> | <a href="#history">History</a></p></nav>
 <h2 id="changes">Changes</h2>
@@ -16,9 +16,10 @@
 <li>The browser and CLI share bounded intake behavior. The development server now serves the humanizer module that the app imports.</li>
 </ul>
 <h2 id="verification">Verification</h2>
-<p>294 Node tests passed, including eight new defensive fixtures. The loopback check resolved 13 scripts and rejected unsupported HTTP and CLI actions. See <a href="../VERIFICATION.md#source-security-review">the precise test scope and limitations</a>.</p>
+<p><a href="SOURCE_RELEASE.md">Build and verify the source distribution.</a></p>
+<p>295 Node tests passed, including eight new defensive fixtures. The loopback check resolved 13 scripts and rejected unsupported HTTP and CLI actions. See <a href="../VERIFICATION.md#source-security-review">the precise test scope and limitations</a>.</p>
 <h2 id="limits">Limits</h2>
-<p>No automatic HTML, CSS, OCR, PDF or DOCX extraction was added. Interactive browser acceptance and native packaging remain unverified. There is no live model integration, application submission or deployment in this patch. Pattern warnings cannot certify the source.</p>
+<p>No automatic HTML, CSS, OCR, PDF or DOCX extraction was added. The verification record distinguishes the Windows browser acceptance and unverified native packaging. There is no live model integration, application submission or deployment in this patch. Pattern warnings cannot certify the source.</p>
 <p><a href="SOURCE_SECURITY.md">Security runbook and Qwen 4 35B instructions</a> | <a href="INDEX.html">Table of contents</a> | <a href="MINDMAP.html">Mind map</a> | <a href="LLM_WIKI.md">LLM wiki</a></p>
 <h2 id="history">History</h2>
 <p>See the <a href="../CHANGELOG.md">changelog</a> for prior 0.4.3, 0.4.2 and 0.4.1 entries. The previous 83 file archive count applied to a historical 0.4.1 archive, not this tree.</p>

@@ -70,6 +70,18 @@
     },
     {
       "category": "Release",
+      "title": "Source distribution and boundaries",
+      "path": "SOURCE_RELEASE.md",
+      "tags": [
+        "source ZIP",
+        "checksums",
+        "platform limits"
+      ],
+      "author_model": "Astra 6.2",
+      "status": "operator guide"
+    },
+    {
+      "category": "Release",
       "title": "Verification receipts",
       "path": "../VERIFICATION.md",
       "tags": [
@@ -398,6 +410,17 @@
       ],
       "author_model": "Astra 6.2",
       "status": "source review"
+    },
+    {
+      "category": "Verification",
+      "title": "Exact source ZIP build",
+      "path": "../scripts/build-source-release.py",
+      "tags": [
+        "provenance",
+        "archive audit"
+      ],
+      "author_model": "Astra 6.2",
+      "status": "release verification"
     },
     {
       "category": "Verification",
