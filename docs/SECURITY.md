@@ -1,5 +1,7 @@
 # Security and privacy
 
+[Public source release privacy checks and Qwen 4 35B instructions](RELEASE_PRIVACY_GATE.md) apply to clean source review copies.
+
 ## Data boundary
 
 Static app files are public-safe; candidate inputs live in browser memory. No fetch/XHR, telemetry, third party JS, database, LLM or submission endpoint. CSP denies connect requests and form submissions. Only user-triggered local downloads exist. The localhost server binds 127.0.0.1 and serves an explicit file allowlist. Cloudflare will still process ordinary access requests and identity/authentication metadata; browser/device and hosting logs are outside application control. No absolute privacy guarantee.
