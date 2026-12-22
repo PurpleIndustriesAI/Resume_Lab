@@ -2,6 +2,8 @@
 
 ## 0.4.4 | source security
 
+* Source release review adds a bounded privacy scanner, redacted findings, exact diagram pin and ten fictional regressions. The browser and applicant evidence logic are unchanged. See the [privacy gate](docs/RELEASE_PRIVACY_GATE.md).
+
 * Preserve imported text as untrusted data. Keep source instructions separate from policy, show advisory flags, and preserve valid employer requirements.
 * Keep hidden or unverified extracts out of optional model input unless an independent renderer confirms the exact visible text. Known hidden text remains ineligible for approved evidence.
 * Accept only exact approved statements in the optional model response. Scores, eligibility and outbound actions remain outside that response contract.

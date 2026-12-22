@@ -1,5 +1,11 @@
 # Verification
 
+## Release privacy reconciliation
+
+Model: Astra 6.2. Candidate base `4375f0afe0849486ef961332e1162920a626c670`, tree `ee240bb1560e5cbb7ad193a8c1cf85d951fa54eb`. Reviewed 114 exact original source files, including all 29 changed blobs read by immutable source identity. Candidate app behavior is unchanged. The Linux x64 review used Node.js 24.24.0: 295 baseline tests and 305 with the ten added privacy fixtures. The prepared source review archive is unsigned; the preceding package remains a separate draft.
+
+The [privacy gate](docs/RELEASE_PRIVACY_GATE.md) explains the independent inventory, exact byte and fictional input checks. Fresh browser acceptance on the exact revised tree, Windows and macOS reruns, native packages, signing and publication remain separate. See the [platform matrix](docs/SOURCE_RELEASE.md#supported-evidence-and-limits).
+
 ## Source security review
 
 Reviewed against source base `f4efd891477324fdf94beb706c707633738e1650`. The 0.4.4 source distribution contains the tested browser and CLI changes and an updated smoke test.

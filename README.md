@@ -8,6 +8,7 @@ Resume creation and evidence review for Purple Industries and Violet Relay. MIT 
 * [Changelog](CHANGELOG.md), [patch notes](docs/RELEASE-NOTES.html) and [test receipts](VERIFICATION.md)
 * [Build, verify and run the 0.4.4 source ZIP](docs/SOURCE_RELEASE.md)
 * [Source security limits and Qwen 4 35B instructions](docs/SOURCE_SECURITY.md)
+* [Public source privacy and exact archive review](docs/RELEASE_PRIVACY_GATE.md)
 
 ## Complete generation workflow
 
@@ -25,7 +26,7 @@ Resume creation and evidence review for Purple Industries and Violet Relay. MIT 
 - Bounded stdin/stdout Command Core & Expedient Employment adapters (`integration/core-cli.mjs`, `integration/expedient-bridge.mjs`) for `describe`, `propose`, `map`, `generate`, `evaluate`, and `humanize-preview`. No network, subprocess execution, credentials, or automatic submission.
 - **Rust-Anything acceleration (`rust/rl_fast/`):** zero-`unsafe` (`#![forbid(unsafe_code)]`), zero-dependency Rust crate accelerating lexical normalization, phrase matching, and protected-term checks with 100% JS parity verification (`node scripts/rust-anything-verify.mjs`) and transparent pure-JS fallback.
 - **CLI-Anything agent harness (`cli_anything/resume_lab/cli.mjs`):** machine-readable `describe`, compact `--json` output, and interactive REPL (`node cli_anything/resume_lab/cli.mjs`).
-- **Security & PII gate (`scripts/security-pii-audit.mjs`):** automated scan for several classes of personal data, credentials and local user paths. A passing scan does not prove all sensitive data is absent.
+- **Source privacy gate (`scripts/security-pii-audit.mjs`):** bounded scan of expected source formats with stable code and count output. Inspect rendered assets and release scope independently.
 
 ## License
 

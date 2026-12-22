@@ -465,6 +465,30 @@
       ],
       "status": "heuristic audit",
       "author_model": "Astra 6.2"
+    },
+    {
+      "category": "Release",
+      "title": "Exact source privacy gate",
+      "path": "RELEASE_PRIVACY_GATE.md",
+      "tags": [
+        "privacy",
+        "Qwen",
+        "archive provenance"
+      ],
+      "status": "source review",
+      "author_model": "Astra 6.2"
+    },
+    {
+      "category": "Verification",
+      "title": "Source privacy fixtures",
+      "path": "../tests/source-audit.test.mjs",
+      "tags": [
+        "fictional",
+        "redacted results",
+        "source inventory"
+      ],
+      "status": "synthetic acceptance",
+      "author_model": "Astra 6.2"
     }
   ]
 }

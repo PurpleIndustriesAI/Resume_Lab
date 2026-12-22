@@ -30,6 +30,8 @@ A model is not required to run Resume Lab. The browser, local bridge and generat
 3. Read `tests/source-boundary.test.mjs` and run `npm test`, `npm run audit:pii`, `node scripts/build-security-docs.mjs --check`, and `node scripts/verify-source-loopback.mjs`. Use only fictional data. Verify unknown, hidden and visible passages, zero opacity, transparent and off screen dispositions supplied by a trusted renderer fixture, legitimate imperative prose, fabricated statements and unsupported operations; then test the actual owner authorized browser with a private fixture. Current app code does not calculate CSS visibility.
 4. Never use a successful score, static warning scan or tool reply as submission approval. Keep contact information and profiles outside the review bundle. Confirm no network, shell, embedded file, account access or application side effect. Do not publish or deploy without separate approval.
 
+For public source and archive acceptance, use the [Qwen 4 35B release checklist](RELEASE_PRIVACY_GATE.md). Source packaging does not change evidence or submit anything.
+
 ## Explicit limits
 
 No hosted model, PDF or DOCX engine, external OCR connector, interactive browser acceptance, applicant processing or deployment was performed. The existing deterministic ATS report is not an employer ATS score. Pattern alerts cannot prove text is safe. Visual inspection and evidence review are still needed. A model adapter needs independent enforcement and approval before use.
