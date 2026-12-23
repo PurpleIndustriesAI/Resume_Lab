@@ -1,0 +1,447 @@
+{
+  "schema": 1,
+  "title": "Resume Lab repository map",
+  "entries": [
+    {
+      "category": "Start",
+      "title": "Repository overview",
+      "path": "../README.md",
+      "tags": [
+        "setup",
+        "product"
+      ],
+      "status": "source overview",
+      "author_model": "Astra 6.2"
+    },
+    {
+      "category": "Start",
+      "title": "Tailoring loop",
+      "path": "Tailoring_Loop.md",
+      "tags": [
+        "evidence",
+        "job posting"
+      ],
+      "status": "operator guide",
+      "author_model": "Astra 6.2"
+    },
+    {
+      "category": "Start",
+      "title": "User guide",
+      "path": "USER-GUIDE.md",
+      "tags": [
+        "review",
+        "exports"
+      ],
+      "status": "operator guide",
+      "author_model": "Astra 6.2"
+    },
+    {
+      "category": "Release",
+      "title": "Changelog",
+      "path": "../CHANGELOG.md",
+      "tags": [
+        "patches",
+        "history"
+      ],
+      "status": "source review and history",
+      "author_model": "Astra 6.2"
+    },
+    {
+      "category": "Release",
+      "title": "File manifest",
+      "path": "../MANIFEST.sha256",
+      "tags": [
+        "checksums",
+        "release"
+      ],
+      "status": "source manifest",
+      "author_model": "Astra 6.2"
+    },
+    {
+      "category": "Release",
+      "title": "HTML patch notes",
+      "path": "RELEASE-NOTES.html",
+      "tags": [
+        "changes",
+        "scope"
+      ],
+      "status": "source review",
+      "author_model": "Astra 6.2"
+    },
+    {
+      "category": "Release",
+      "title": "Verification receipts",
+      "path": "../VERIFICATION.md",
+      "tags": [
+        "tests",
+        "limits"
+      ],
+      "status": "latest and historical evidence",
+      "author_model": "Astra 6.2"
+    },
+    {
+      "category": "Policy",
+      "title": "Git rules",
+      "path": "Git_Rules.md",
+      "tags": [
+        "version control",
+        "release"
+      ],
+      "status": "operator guide",
+      "author_model": "Astra 6.2"
+    },
+    {
+      "category": "Policy",
+      "title": "LLM wiki",
+      "path": "LLM_WIKI.md",
+      "tags": [
+        "wiki",
+        "repository index"
+      ],
+      "author_model": "Astra 6.2",
+      "status": "source review"
+    },
+    {
+      "category": "Policy",
+      "title": "Runbook",
+      "path": "SOURCE_SECURITY.md",
+      "tags": [
+        "prompt injection",
+        "Qwen",
+        "input scope"
+      ],
+      "author_model": "Astra 6.2",
+      "status": "source review"
+    },
+    {
+      "category": "Policy",
+      "title": "Scope boundaries",
+      "path": "SCOPE.md",
+      "tags": [
+        "limits",
+        "permissions"
+      ],
+      "status": "standing scope",
+      "author_model": "Astra 6.2"
+    },
+    {
+      "category": "Policy",
+      "title": "Security baseline",
+      "path": "SECURITY.md",
+      "tags": [
+        "privacy",
+        "review"
+      ],
+      "author_model": "Astra 6.2",
+      "status": "source review"
+    },
+    {
+      "category": "Intake",
+      "title": "Browser entry point",
+      "path": "../public/index.html",
+      "tags": [
+        "forms",
+        "review"
+      ],
+      "status": "app source",
+      "author_model": "Astra 6.2"
+    },
+    {
+      "category": "Intake",
+      "title": "Browser warnings",
+      "path": "../public/intake-ui.mjs",
+      "tags": [
+        "text rendering",
+        "review"
+      ],
+      "author_model": "Astra 6.2",
+      "status": "source review"
+    },
+    {
+      "category": "Intake",
+      "title": "Evidence intake",
+      "path": "../public/intake.mjs",
+      "tags": [
+        "visibility",
+        "evidence approval"
+      ],
+      "author_model": "Astra 6.2",
+      "status": "source review"
+    },
+    {
+      "category": "Intake",
+      "title": "Intake and voice",
+      "path": "INTAKE-AND-VOICE.md",
+      "tags": [
+        "files",
+        "speech"
+      ],
+      "status": "operator guide and planned items",
+      "author_model": "Astra 6.2"
+    },
+    {
+      "category": "Intake",
+      "title": "Text and structured data boundary",
+      "path": "../public/source-boundary.mjs",
+      "tags": [
+        "untrusted source",
+        "no tools"
+      ],
+      "author_model": "Astra 6.2",
+      "status": "source review"
+    },
+    {
+      "category": "Review",
+      "title": "Editorial suggestions",
+      "path": "HUMANIZER.md",
+      "tags": [
+        "language",
+        "approval"
+      ],
+      "status": "operator guide",
+      "author_model": "Astra 6.2"
+    },
+    {
+      "category": "Review",
+      "title": "Generation and ATS",
+      "path": "GENERATION-AND-ATS.md",
+      "tags": [
+        "deterministic",
+        "scoring"
+      ],
+      "status": "operator guide",
+      "author_model": "Astra 6.2"
+    },
+    {
+      "category": "Review",
+      "title": "Scoring engine",
+      "path": "../public/engine.mjs",
+      "tags": [
+        "truthfulness",
+        "evidence"
+      ],
+      "author_model": "Astra 6.2",
+      "status": "source review"
+    },
+    {
+      "category": "Design",
+      "title": "Design system",
+      "path": "DESIGN.md",
+      "tags": [
+        "layout",
+        "accessibility"
+      ],
+      "status": "operator guide",
+      "author_model": "Astra 6.2"
+    },
+    {
+      "category": "Design",
+      "title": "International design",
+      "path": "INTERNATIONAL-AND-DESIGN.md",
+      "tags": [
+        "locale",
+        "review"
+      ],
+      "status": "design guidance",
+      "author_model": "Astra 6.2"
+    },
+    {
+      "category": "Design",
+      "title": "Iterative applications",
+      "path": "ITERATIVE-APPLICATION.md",
+      "tags": [
+        "review",
+        "improvement"
+      ],
+      "status": "operator guide",
+      "author_model": "Astra 6.2"
+    },
+    {
+      "category": "Design",
+      "title": "Role design policies",
+      "path": "ROLE-DESIGN-POLICIES.md",
+      "tags": [
+        "layout",
+        "roles"
+      ],
+      "status": "design guidance",
+      "author_model": "Astra 6.2"
+    },
+    {
+      "category": "Integration",
+      "title": "Agent workflow",
+      "path": "AGENT-INSTRUCTIONS.md",
+      "tags": [
+        "automation",
+        "handoff"
+      ],
+      "status": "operator guide",
+      "author_model": "Astra 6.2"
+    },
+    {
+      "category": "Integration",
+      "title": "Command Core",
+      "path": "COMMAND-CORE.md",
+      "tags": [
+        "CLI",
+        "approval"
+      ],
+      "status": "integration contract",
+      "author_model": "Astra 6.2"
+    },
+    {
+      "category": "Integration",
+      "title": "Core CLI envelope",
+      "path": "../integration/core-cli.mjs",
+      "tags": [
+        "bounded input",
+        "side effects"
+      ],
+      "author_model": "Astra 6.2",
+      "status": "source review"
+    },
+    {
+      "category": "Integration",
+      "title": "Deployment gates",
+      "path": "DEPLOYMENT.md",
+      "tags": [
+        "permissions",
+        "no deployment evidence"
+      ],
+      "status": "operator guide",
+      "author_model": "Astra 6.2"
+    },
+    {
+      "category": "Integration",
+      "title": "Expedient Employment and optional contracts",
+      "path": "INTEGRATION-NOTES.md",
+      "tags": [
+        "adapters",
+        "handoff"
+      ],
+      "status": "integration documentation",
+      "author_model": "Astra 6.2"
+    },
+    {
+      "category": "Integration",
+      "title": "Reviewer instructions",
+      "path": "../prompts/RESUME-AGENT.md",
+      "tags": [
+        "separate policy",
+        "no external action"
+      ],
+      "author_model": "Astra 6.2",
+      "status": "source review"
+    },
+    {
+      "category": "Integration",
+      "title": "Violet Relay",
+      "path": "VIOLET-RELAY.md",
+      "tags": [
+        "hosting",
+        "boundaries"
+      ],
+      "status": "planned hosting",
+      "author_model": "Astra 6.2"
+    },
+    {
+      "category": "Planning",
+      "title": "Project plan",
+      "path": "PROJECT-PLAN.html",
+      "tags": [
+        "architecture",
+        "roadmap"
+      ],
+      "status": "historical planning",
+      "author_model": "Astra 6.2"
+    },
+    {
+      "category": "Planning",
+      "title": "Research",
+      "path": "RESEARCH.md",
+      "tags": [
+        "claims",
+        "citations"
+      ],
+      "status": "research notes",
+      "author_model": "Astra 6.2"
+    },
+    {
+      "category": "Planning",
+      "title": "Roadmap",
+      "path": "ROADMAP.md",
+      "tags": [
+        "planned",
+        "not live"
+      ],
+      "status": "planning",
+      "author_model": "Astra 6.2"
+    },
+    {
+      "category": "Planning",
+      "title": "Upstream review",
+      "path": "UPSTREAM-REVIEW.md",
+      "tags": [
+        "suppliers",
+        "licenses"
+      ],
+      "status": "limited source review",
+      "author_model": "Astra 6.2"
+    },
+    {
+      "category": "Verification",
+      "title": "Boundary fixtures",
+      "path": "../tests/source-boundary.test.mjs",
+      "tags": [
+        "synthetic",
+        "tests"
+      ],
+      "author_model": "Astra 6.2",
+      "status": "source review"
+    },
+    {
+      "category": "Verification",
+      "title": "Index generator",
+      "path": "../scripts/build-security-docs.mjs",
+      "tags": [
+        "catalog",
+        "drift"
+      ],
+      "status": "deterministic build",
+      "author_model": "Astra 6.2"
+    },
+    {
+      "category": "Verification",
+      "title": "Interactive browser acceptance fixture",
+      "path": "../scripts/browser-test.py",
+      "tags": [
+        "Chromium",
+        "pending"
+      ],
+      "status": "fixture only",
+      "author_model": "Astra 6.2"
+    },
+    {
+      "category": "Verification",
+      "title": "Loopback verifier",
+      "path": "../scripts/verify-source-loopback.mjs",
+      "tags": [
+        "HTTP",
+        "CLI"
+      ],
+      "status": "synthetic verification",
+      "author_model": "Astra 6.2"
+    },
+    {
+      "category": "Verification",
+      "title": "Privacy audit",
+      "path": "../scripts/security-pii-audit.mjs",
+      "tags": [
+        "PII",
+        "credentials"
+      ],
+      "status": "heuristic audit",
+      "author_model": "Astra 6.2"
+    }
+  ]
+}
