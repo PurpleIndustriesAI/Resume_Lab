@@ -1,0 +1,79 @@
+{
+  "nodes": [
+    {
+      "id": "review",
+      "type": "file",
+      "file": "docs/Artifact_Review/README.md",
+      "x": 0,
+      "y": 0,
+      "width": 420,
+      "height": 200
+    },
+    {
+      "id": "index",
+      "type": "file",
+      "file": "docs/Artifact_Review/INDEX.md",
+      "x": -450,
+      "y": 0,
+      "width": 350,
+      "height": 180
+    },
+    {
+      "id": "tests",
+      "type": "file",
+      "file": "docs/Artifact_Review/Artifact_Review.test.mjs",
+      "x": 500,
+      "y": 0,
+      "width": 350,
+      "height": 180
+    },
+    {
+      "id": "qwen",
+      "type": "file",
+      "file": "docs/Artifact_Review/Qwen4_35B.md",
+      "x": 0,
+      "y": 280,
+      "width": 350,
+      "height": 180
+    },
+    {
+      "id": "wiki",
+      "type": "file",
+      "file": "docs/Artifact_Review/LLM_Wiki.md",
+      "x": 500,
+      "y": 280,
+      "width": 350,
+      "height": 180
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "fromNode": "index",
+      "toNode": "review",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e2",
+      "fromNode": "review",
+      "toNode": "tests",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "e3",
+      "fromNode": "review",
+      "toNode": "qwen",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e4",
+      "fromNode": "tests",
+      "toNode": "wiki",
+      "fromSide": "bottom",
+      "toSide": "top"
+    }
+  ]
+}
