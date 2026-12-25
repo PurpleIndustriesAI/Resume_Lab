@@ -10,6 +10,8 @@
 7. Render final DOCX and PDF on trusted local isolated tooling; extract text using at least two parsers where possible, compare reading order and essential contact, role, date and skill tokens with canonical text; inspect every rendered page, links and accessibility. Current app creates minimal DOCX and TXT, no PDF generator or full branded layout. Draft export is for review only. Do not mark extraction confirmed before actual test. Final review binds content revision; any edits invalidate it. Human confirmation does not prove accuracy by itself.
 8. Output private package with ATS DOCX/PDF/TXT, visual resume, cover letter, email, job verification, claim matrix, scoring and deductions, eligibility gates, private gaps, interview guide, study path, source list and verification. Include only formats actually generated. Separate submissions from private reports. No automatic application.
 
+See the [role-tailored artifact review](Artifact_Review/INDEX.md) for exact revision custody and distinct visual and text receipts. This is a fictional metadata reference, not actual PDF validation.
+
 ## Scoring (internal rubric, not actual ATS)
 | Category | Points | Method |
 |---|---:|---|

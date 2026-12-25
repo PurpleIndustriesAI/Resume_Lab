@@ -35,6 +35,7 @@ Requires Node.js 22+. `npm test`; `npm start` serves only on loopback port 8787.
 5. `docs/SECURITY.md` — privacy, threat model and deployment gates.
 6. `docs/GENERATION-AND-ATS.md`, `prompts/RESUME-AGENT.md`, `docs/RESEARCH.md` — resume methodology, training and independent judge.
 7. `docs/INTAKE-AND-VOICE.md`, `docs/DESIGN.md`, `docs/ROADMAP.md`, `docs/USER-GUIDE.md` — experience and planned features.
+8. [Role-tailored Artifact Review](docs/Artifact_Review/INDEX.md) — fictional revision, visual and text evidence checklist.
 
 ## Status boundaries
 Live deployment and release verification remain outstanding. No access to live Violet Relay settings was established. No real provider account, LinkedIn profile API, document upload parser for PDF/DOCX, full duplex voice, model gateway, customer login, payment, job submission, cloud storage or commercial ATS is integrated. Implementation plans define the gates to add them. Never put real candidate data into this repository. A score is not a hiring prediction. See verification notes before any deployment.
