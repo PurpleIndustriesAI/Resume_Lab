@@ -1,0 +1,209 @@
+{
+  "fixture_note": "Sanitized example fixture. All names, employers, places, and contact details are fictional. Do not treat this file as a real candidate record.",
+  "document_type": "curriculum_vitae",
+  "file_stem": "Example_CV",
+  "pdf_title": "Example Applicant Curriculum Vitae",
+  "name": "Example Applicant",
+  "document_label": "Curriculum Vitae",
+  "headline": "Technical Operations, Electrical Systems, and Software Integration",
+  "location_line": "Example City | Open to relocation and travel",
+  "contact": {
+    "email": "applicant@example.com",
+    "github": "github.com/example",
+    "linkedin": "linkedin.com/in/example"
+  },
+  "required_text": [
+    "Example Applicant",
+    "applicant@example.com",
+    "Curriculum Vitae",
+    "Python"
+  ],
+  "profile": [
+    "Technical operations and software integration professional with experience across electrical systems, industrial controls, facilities operations, telecommunications, and security coordination. Uses Python for automation scripts, test helpers, and command line tools.",
+    "Experienced in structured fault isolation, alarm analysis, evidence collection, commissioning, and technical documentation, with hands on work across AC and DC power distribution, drive controls, vessel networks, and cloud services."
+  ],
+  "core_competencies": [
+    {
+      "label": "Electrical and Marine Systems",
+      "value": "AC and DC power distribution, single line diagrams, blueprints, marine electrical standards, vessel management systems, navigation displays, radar, and sonar."
+    },
+    {
+      "label": "Industrial Controls and Automation",
+      "value": "Drive motors, ladder logic, operator interface configuration, drive parameter setup, commissioning, and hydraulic platform controls."
+    },
+    {
+      "label": "Critical Infrastructure Operations",
+      "value": "Building management systems, power monitoring, access control, environmental sensors, cooling, leak detection, rack operations, and operational verification."
+    },
+    {
+      "label": "Networking and Telecommunications",
+      "value": "Vessel IT networks, wireless links, power over ethernet networks, radio frequency checks, firmware, cabling, and power fault diagnosis."
+    },
+    {
+      "label": "Software and AI Tooling",
+      "value": "Python, React, Git, API integration, regression testing, reusable agent skills, and command line tools."
+    },
+    {
+      "label": "Security and Coordination",
+      "value": "Security supervision, staffing coordination, client communications, evidence collection, incident records, and vendor coordination."
+    }
+  ],
+  "experience": [
+    {
+      "title": "Example Studio | Systems Integrator",
+      "meta": "January 2024 to present",
+      "bullets": [
+        "Develop software integrations, reusable tools, and workflow scripts in Python and React.",
+        "Apply structured verification, regression testing, and documentation to clarify failures and verify outcomes.",
+        "Build agent skills and automation workflows that document and reproduce technical procedures."
+      ]
+    },
+    {
+      "title": "Example Facilities Group | Operations Technician",
+      "meta": "Example City | March 2023 to December 2023",
+      "bullets": [
+        "Supported facility infrastructure including building management systems, power monitoring, access control, environmental sensors, cooling, leak detection, and rack operations.",
+        "Worked around cooling units, electrical distribution, and drive equipment.",
+        "Applied structured troubleshooting, fault isolation, evidence collection, and operational verification across facility systems.",
+        "Built alarm troubleshooting notes and workflow documentation so the operations team could reuse verified diagnostic guidance."
+      ]
+    },
+    {
+      "title": "Example Marine Electric | Electrician",
+      "meta": "August 2020 to February 2023",
+      "bullets": [
+        "Installed and maintained AC and DC electrical systems on commercial vessels, diagnosed electrical faults using single line diagrams and blueprints, and sourced replacement parts.",
+        "Installed and maintained drive motors for stabilizer equipment, configured drive parameters, and documented commissioning results.",
+        "Installed electronic controls for hydraulic platforms, davits, and trim tabs.",
+        "Troubleshot engine electronics, including starter and fuel pump systems, and marine network faults.",
+        "Serviced monitoring and digital switching systems and installed marine camera hardware used for safety checks.",
+        "Upgraded marine displays, radar, sonar, navigation equipment, and vessel networks."
+      ]
+    },
+    {
+      "title": "Example Harbor Electronics | Electronics Technician",
+      "meta": "Example Port | August 2019 to August 2020",
+      "bullets": [
+        "Installed vessel networks, monitoring systems, sensor senders, measurement instruments, and identification equipment."
+      ]
+    },
+    {
+      "title": "Example Wireless Services | Telecommunications Technician",
+      "meta": "Example Town | June 2018 to August 2019",
+      "bullets": [
+        "Installed wireless links, directional antennas, and power over ethernet networks, diagnosed radio frequency, firmware, cabling, and power faults, and documented service restoration."
+      ]
+    },
+    {
+      "title": "Example Security Services | Security Supervisor",
+      "meta": "Example City | February 2016 to June 2018",
+      "bullets": [
+        "Coordinated staffing and client communications for security operations."
+      ]
+    },
+    {
+      "title": "Example Response Group | Security Operations",
+      "meta": "Evidence collection and incident records",
+      "bullets": [
+        "Collected evidence and maintained incident records."
+      ]
+    },
+    {
+      "title": "Example Support Desk | Information Technology Help Desk Support",
+      "meta": "Example City | April 2014 to January 2016",
+      "bullets": [
+        "Provided first line technical support, including directory account administration."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "Alarm diagnostic assistant and workflow tools",
+      "bullets": [
+        "Developed an event driven assistant for facility alarms using Python, cloud functions, queues, and a document store.",
+        "When an equipment alarm arrived, the assistant combined its details with solutions from previously resolved incident tickets, equipment manuals, and policy notes to suggest prioritized diagnostic steps.",
+        "Technicians could ask follow up questions in the same thread. The assistant stored survey ratings to inform later analysis.",
+        "Built reusable agent skills and command line tools in Python to document and reproduce technical workflows."
+      ]
+    },
+    {
+      "title": "Vessel network incident review",
+      "bullets": [
+        "Coordinated remote software diagnostics with vendor technical support. Combined marine electrical and IT networking knowledge to diagnose sensor values on the vessel network and resolve the networking issue."
+      ]
+    },
+    {
+      "title": "Research and salvage review tools",
+      "bullets": [
+        "Worked with a recycling customer to develop internal research and keyword search tools for public vendor listings, categorizing offered services and accepted material types.",
+        "Developed equipment identification tools that used warehouse photos to prioritize potentially high value salvage within high volume loads.",
+        "Provided a customer website to support the engagement."
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "label": "Cloud Practitioner Certificate",
+      "value": "example certificate, 2026."
+    },
+    {
+      "label": "Marine Electrical Technician",
+      "value": "example certification, 2023 to 2028."
+    },
+    {
+      "label": "Marine Electronics Technician",
+      "value": "example certification, 2023 to 2028."
+    },
+    {
+      "label": "Safety Training Card",
+      "value": "example record, 2024 to 2028."
+    }
+  ],
+  "training": [
+    {
+      "label": "Industrial automation training",
+      "value": "Example training center, July 2024."
+    },
+    {
+      "label": "Arrest procedures course",
+      "value": "Example college, March 2019. Law enforcement training."
+    },
+    {
+      "label": "Open water diver",
+      "value": "2023."
+    }
+  ],
+  "education": [
+    "Example University, cybersecurity program coursework",
+    "High school diploma."
+  ],
+  "languages": "English.",
+  "mobility": "Open to relocation and to travel as a role requires.",
+  "motif": "master_cv",
+  "systems_and_equipment": [
+    {
+      "label": "Facilities",
+      "value": "Building management systems, power monitoring, access control, environmental sensors, cooling units, leak detection, rack operations."
+    },
+    {
+      "label": "Power Distribution",
+      "value": "AC and DC systems, single line diagrams, blueprints, power fault isolation."
+    },
+    {
+      "label": "Controls and Drives",
+      "value": "Drive motors, ladder logic, operator interface configuration, drive parameters, hydraulic controls."
+    },
+    {
+      "label": "Marine Electronics and Monitoring",
+      "value": "Monitoring systems, vessel networks, navigation displays, radar, sonar, and camera hardware."
+    },
+    {
+      "label": "Networks and Wireless",
+      "value": "Vessel IT networks, wireless links, directional antennas, power over ethernet networks."
+    },
+    {
+      "label": "Software and Cloud",
+      "value": "Python, React, Git, API integration, cloud functions, queues, and document stores."
+    }
+  ]
+}

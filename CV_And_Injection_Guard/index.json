@@ -1,0 +1,22 @@
+{
+  "title": "CV generator and prompt injection guard",
+  "updated": "2026 12 26",
+  "author": "Author: Grok Bot | Bot: Pascal | App Version: Desktop 1.15.1",
+  "files": [
+    ".gitignore",
+    "CHANGELOG.md",
+    "README.md",
+    "cv_generator.py",
+    "prompt_injection_guard.py",
+    "run_example_cv.py",
+    "run_guard.py",
+    "run_intake.py",
+    "run_tests.py",
+    "samples/sample_posting_with_injection.html",
+    "specs/example_cv.json",
+    "tailoring_intake.py",
+    "tests/__init__.py",
+    "tests/test_cv_generator.py",
+    "tests/test_prompt_injection_guard.py"
+  ]
+}
