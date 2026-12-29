@@ -1,0 +1,79 @@
+{
+  "nodes": [
+    {
+      "id": "root",
+      "type": "text",
+      "text": "Requirement score integrity",
+      "x": 0,
+      "y": 0,
+      "width": 300,
+      "height": 100
+    },
+    {
+      "id": "source",
+      "type": "file",
+      "file": "docs/Requirement_Score_Integrity/README.md",
+      "x": 450,
+      "y": -170,
+      "width": 260,
+      "height": 100
+    },
+    {
+      "id": "wiki",
+      "type": "file",
+      "file": "docs/Requirement_Score_Integrity/LLM_Wiki.md",
+      "x": 450,
+      "y": 0,
+      "width": 260,
+      "height": 100
+    },
+    {
+      "id": "qwen",
+      "type": "file",
+      "file": "docs/Requirement_Score_Integrity/Qwen4_35B.md",
+      "x": 450,
+      "y": 170,
+      "width": 260,
+      "height": 100
+    },
+    {
+      "id": "test",
+      "type": "file",
+      "file": "tests/requirement-duplicate-score.test.mjs",
+      "x": 850,
+      "y": 0,
+      "width": 260,
+      "height": 100
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "fromNode": "root",
+      "fromSide": "right",
+      "toNode": "source",
+      "toSide": "left"
+    },
+    {
+      "id": "e2",
+      "fromNode": "root",
+      "fromSide": "right",
+      "toNode": "wiki",
+      "toSide": "left"
+    },
+    {
+      "id": "e3",
+      "fromNode": "root",
+      "fromSide": "right",
+      "toNode": "qwen",
+      "toSide": "left"
+    },
+    {
+      "id": "e4",
+      "fromNode": "wiki",
+      "fromSide": "right",
+      "toNode": "test",
+      "toSide": "left"
+    }
+  ]
+}

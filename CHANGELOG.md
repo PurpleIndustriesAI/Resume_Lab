@@ -1,3 +1,7 @@
+# Unreleased source review | requirement score integrity
+
+- Prevent repeated identical requirement rows from inflating or depressing the local advisory score; preserve original rows and hold conflicting priority or evidence links. See [the indexed review](docs/Requirement_Score_Integrity/INDEX.md). Existing engine and package versions remain unchanged for source review; native acceptance is pending.
+
 # 0.4.3 | postings without preferred skills
 
 - Score a posting that names mandatory skills but no preferred skill. That part is marked as not applicable and the other parts are scaled to 100. Before, such a posting could never get a score, whatever the review said.

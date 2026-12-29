@@ -1,0 +1,16 @@
+# Requirement score integrity
+
+Status: source review, native acceptance pending. Engine and package version 0.4.3 preserved. Author: Astra, OpenAI assistant; exact served model build unavailable. Category: local evidence evaluation. Tags: advisory score, requirement identity, duplicates, evidence links, denominator, conflict, fictional tests, Qwen 4 35B.
+
+## Reproduced behavior
+A fictional job has one verified mandatory criterion, one unresolved mandatory criterion and one verified preferred criterion. The exact existing evaluator returns mandatory coverage 12.5/25 and advisory score 87.5. Adding three repetitions of only the verified criterion under new row IDs changes mandatory coverage to 20/25 and score to 95, with no new evidence. The mandatory approval gate remains false. This is an internal scoring defect, not an employer ATS result or approval bypass.
+
+## Source correction
+Exact NFKC normalization, lowercase, whitespace collapse and trim match existing phrase comparison. For identical normalized wording, only identical priority and exact set of linked evidence IDs may share one scoring entry. All original reviewed rows and their evidence remain in the report; duplicates show duplicateOf. Conflicting priority or evidence links hold affected score components and the combined score, annotate original rows and give a review reason. Different contextual wording remains distinct; do not use fuzzy matching, stemming, inferred equivalence or punctuation stripping. Unknown independent context behind identical wording requires source review, not guessed distinctions. Existing mandatory, confidentiality, extraction and editorial gates and draft generation remain unchanged.
+
+When the requirement review metadata is present it contains input count, scored requirement count, duplicate count, conflicting group count and an explanation. Ordinary unique rows retain the existing response shape. A conflict returns a null combined score and no readiness for human approval. The score is advisory, never a commercial ATS estimate, ranking or hiring prediction.
+
+## Actual fixture verification
+Twelve new fictional tests ran against the exact engine source. Eight failed and four passed on the original; all twelve passed on the candidate. Existing 19 engine tests passed before and after. The actual browser evaluation handler and CLI dispatch were characterized in memory with four synthetic state groups each: unique, exact repetition, conflict, and complete evidence with repetition. The browser handler uses textContent to display the original report, labels null score incomplete, and disables reviewed document exports on hold. The CLI returns the full unchanged result envelope, including review metadata and null score. No new UI source behavior is needed. This was source execution with simulated controls, not a rendered browser, installed app, real applicant or vendor test.
+
+See [index](INDEX.md), [wiki](LLM_Wiki.md), [mind map](Mind_Map.canvas) and [Qwen implementation guide](Qwen4_35B.md). No personal data, external requests, employer assessment, application automation, release build or live deployment. The package manifest updates only revised and new topic files; other historical manifest entries are preserved.
