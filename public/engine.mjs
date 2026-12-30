@@ -5,6 +5,21 @@ const levels = {verified:1, supported:0.75, partial:0.4, transferable:0.25, unve
 const states = ['pass','fail','unknown'];
 const str = (x) => typeof x === 'string' ? x.trim() : '';
 const arr = (x) => Array.isArray(x) ? x : [];
+// ATS-INTEGRITY-A1 | Astra / OpenAI assistant, exact served model not recorded.
+// Repeated normalized criteria must not create another scoring denominator entry.
+const criterionKey = term => term.normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();
+function criterionGroups(requirements){
+  const groups=new Map();
+  for(const r of requirements){
+    const key=criterionKey(r.term);
+    if(!key)throw Error('Requirement has no normalized criterion.');
+    const signature=JSON.stringify([r.kind,[...new Set(r.evidenceIds)].sort()]);
+    const g=groups.get(key);
+    if(g){g.ids.push(r.id);if(g.signature!==signature)g.conflict=true;}
+    else groups.set(key,{key,ids:[r.id],signature,kind:r.kind,conflict:false});
+  }
+  return groups;
+}
 export function phrase(text, term) {
   const clean = s => String(s).normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();
   const t = clean(term); if (!t) return false;
@@ -33,10 +48,13 @@ export function generate(job, profile){
 export function evaluate(job,profile,resume,review={}){
   validate(job,profile); resume=String(resume||'');
   const byId=new Map(profile.evidence.map(e=>[e.id,e]));
+  const groups=criterionGroups(job.requirements);
+  const conflicts=[...groups.values()].filter(g=>g.conflict).map(g=>({term:g.key,requirementIds:[...g.ids]}));
   const matrix=job.requirements.map(r=>{
-    const evidence=r.evidenceIds.map(id=>byId.get(id)).filter(e=>e.publicSafe && e.terms.some(t=>phrase(t,r.term)) && phrase(e.statement,r.term));
+    const evidence=[...new Set(r.evidenceIds)].map(id=>byId.get(id)).filter(e=>e.publicSafe && e.terms.some(t=>phrase(t,r.term)) && phrase(e.statement,r.term));
     const match=phrase(resume,r.term); const confidence=Math.max(0,...evidence.map(e=>levels[e.status]));
-    return {id:r.id,term:r.term,kind:r.kind,exactMatch:match,evidenceIds:evidence.map(e=>e.id),confidence,credit:match?confidence:0};
+    const group=groups.get(criterionKey(r.term));
+    return {id:r.id,term:r.term,kind:r.kind,exactMatch:match,evidenceIds:evidence.map(e=>e.id),confidence,credit:match?confidence:0,criterionKey:group.key,scored:!group.conflict&&group.ids[0]===r.id,duplicateOf:group.ids[0]===r.id?null:group.ids[0],criterionConflict:group.conflict};
   });
   const cleaned=resume.normalize('NFKC').replace(/[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g,'');
   const hidden=/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/.test(resume);
@@ -46,12 +64,12 @@ export function evaluate(job,profile,resume,review={}){
   const headings=['PROFESSIONAL SUMMARY','EXPERIENCE AND SELECTED PROJECTS','EDUCATION AND CREDENTIALS'];
   const structural=headings.every(h=>resume.includes(h))&&resume.length>150;
   const assess=(x,max)=>Number.isFinite(x)?Math.min(max,Math.max(0,x)):null;
-  const mean=kind=>{const a=matrix.filter(r=>r.kind===kind);return a.length?a.reduce((s,r)=>s+r.credit,0)/a.length:null;};
+  const mean=kind=>{if(conflicts.length)return null;const a=matrix.filter(r=>r.kind===kind&&r.scored);return a.length?a.reduce((s,r)=>s+r.credit,0)/a.length:null;};
   const mandatory=mean('mandatory'), preferred=mean('preferred');
   const rows=[{name:'Document parsing',max:10,points:review.extractionChecked===true&&structural?10:structural?5:0,method:'Heading heuristic; external extraction must be confirmed manually.'},{name:'Mandatory skill coverage',max:25,points:mandatory===null?null:25*mandatory,method:'Exact term and linked evidence confidence.'},preferred===null&&mandatory!==null?{name:'Preferred skill coverage',max:10,points:null,applicable:false,method:'Not applicable: the posting names no preferred skill. The other parts are scaled to 100.'}:{name:'Preferred skill coverage',max:10,points:preferred===null?null:10*preferred,method:'Exact term and linked evidence confidence.'},{name:'Professional experience relevance',max:20,points:assess(review.relevance,20),method:'Human reviewed.'},{name:'Verifiable achievements',max:20,points:assess(review.achievements,20),method:'Human reviewed.'},{name:'Credential evidence',max:10,points:assess(review.credentials,10),method:'Human reviewed.'},{name:'Confidentiality and accuracy',max:5,points:forbidden.length?0:review.confidentialityReviewed===true?5:null,method:'Literal denylist plus manual review; not a guarantee.'}];
-  const counted=rows.filter(r=>r.applicable!==false);const complete=counted.every(r=>r.points!==null);const possible=counted.reduce((s,r)=>s+r.max,0);
+  const counted=rows.filter(r=>r.applicable!==false);const complete=conflicts.length===0&&counted.every(r=>r.points!==null);const possible=counted.reduce((s,r)=>s+r.max,0);
   const score=complete?Math.round(counted.reduce((s,r)=>s+r.points,0)*1000/possible)/10:null;
-  const reasons=[];if(hidden)reasons.push('Hidden or directional control characters require review.');if(forbidden.length)reasons.push('Restricted terms found.');if(gateStatus!=='PASS')reasons.push('Eligibility gates unresolved or failed.');if(!complete)reasons.push('Assessment incomplete.');if(matrix.some(r=>r.kind==='mandatory'&&r.credit<1))reasons.push('Mandatory skill evidence or terminology incomplete.');if(!review.confidentialityReviewed)reasons.push('Confidentiality review not confirmed.');if(!review.extractionChecked)reasons.push('Document extraction not confirmed.');if(!structural)reasons.push('Required headings or minimum text structure missing.');if(!str(review.notes))reasons.push('Review rationale missing.');
+  const reasons=[];if(conflicts.length)reasons.push('Conflicting requirement definitions require source review; score withheld.');if(hidden)reasons.push('Hidden or directional control characters require review.');if(forbidden.length)reasons.push('Restricted terms found.');if(gateStatus!=='PASS')reasons.push('Eligibility gates unresolved or failed.');if(!complete)reasons.push('Assessment incomplete.');if(matrix.some(r=>r.kind==='mandatory'&&r.credit<1))reasons.push('Mandatory skill evidence or terminology incomplete.');if(!review.confidentialityReviewed)reasons.push('Confidentiality review not confirmed.');if(!review.extractionChecked)reasons.push('Document extraction not confirmed.');if(!structural)reasons.push('Required headings or minimum text structure missing.');if(!str(review.notes))reasons.push('Review rationale missing.');
   const editorial=auditText(resume); if(editorial.blocked)reasons.push('Editorial blockers must be resolved.'); if(score!==null&&score<90)reasons.push('Internal 90 point release threshold not met.');
-  return {version:VERSION,score,rows,matrix,gates,gateStatus,editorial,blockedTermsFound:forbidden,readyForHumanApproval:reasons.length===0,reasons,reviewNotes:str(review.notes),notice:'Internal rubric only. Not a commercial ATS, hiring prediction or immigration determination. Evidence statuses and review ratings are user supplied.'};
+  return {version:VERSION,score,rows,matrix,criterionConflicts:conflicts,gates,gateStatus,editorial,blockedTermsFound:forbidden,readyForHumanApproval:reasons.length===0,reasons,reviewNotes:str(review.notes),notice:'Internal rubric only. Not a commercial ATS, hiring prediction or immigration determination. Evidence statuses and review ratings are user supplied.'};
 }

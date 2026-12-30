@@ -36,3 +36,7 @@
 - Added nine synthetic role resumes in paired editions and offline gallery.
 - Added independent local editorial audit and enforced 90 point export threshold.
 - Added upstream evaluation plan, role design policies, and continuous improvement gates. No third-party packages executed or live deployment.
+
+## Source review: duplicate criterion score integrity A1 (30 December 2026)
+
+* Equivalent repeated scoring criteria count once; conflicting criteria hold the score and approval. Independent fictional tests 25/25. See [source review](docs/ATS_PRODUCT_INTEGRATION_A1.md). Version unchanged; native and full release acceptance pending.
