@@ -1,0 +1,17 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"Resume Lab private draft backup v1",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["schema","purpose","document","nextRevision","versions"],
+  "properties":{
+    "schema":{"const":1},"purpose":{"const":"private_draft_backup"},
+    "document":{"$ref":"#/$defs/document"},
+    "nextRevision":{"type":"integer","minimum":1,"maximum":1000000},
+    "versions":{"type":"array","maxItems":20,"items":{"type":"object","additionalProperties":false,"required":["revision","label","recordedAt","document"],"properties":{"revision":{"type":"integer","minimum":1,"maximum":1000000},"label":{"type":"string","minLength":1,"maxLength":100},"recordedAt":{"type":"string","format":"date-time"},"document":{"$ref":"#/$defs/document"}}}}
+  },
+  "$defs":{
+    "id":{"type":"string","minLength":1,"maxLength":64,"pattern":"^[A-Za-z0-9_]+$"},
+    "document":{"type":"object","additionalProperties":false,"required":["schema","documentId","sections"],"properties":{"schema":{"const":1},"documentId":{"$ref":"#/$defs/id"},"sections":{"type":"array","maxItems":20,"items":{"type":"object","additionalProperties":false,"required":["id","kind","title","text","visible"],"properties":{"id":{"$ref":"#/$defs/id"},"kind":{"enum":["summary","experience","projects","skills","education","credentials","custom"]},"title":{"type":"string","minLength":1,"maxLength":100},"text":{"type":"string","maxLength":16000},"visible":{"type":"boolean"}}}}}}
+  }
+}

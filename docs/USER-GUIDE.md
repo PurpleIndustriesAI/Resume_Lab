@@ -35,3 +35,7 @@ https://help.lever.co/s/article/Searching-the-Database-for-Candidates
 
 ## v0.2 local intake and DOCX
 Use the evidence interview to paste or load text from a base resume, owned LinkedIn export, notes or credentials. Only local TXT/CSV/JSON/MD supported. Start local mic only when available; type otherwise. Extract proposals, review exact wording, add source reference and exact terms, approve public disclosure. Each approved proposal is supported rather than independently verified. Map exact terms, review JSON and gates. Generate a draft; download the explicitly marked draft DOCX for independent extraction and rendering in a trusted local app, then review and attest. Any edit clears review. Reviewed DOCX/TXT export is enabled only when gates and review pass; visual DOCX has purple headings only. PDF/advanced visual templates and commercial ATS integrations are not implemented. Keep all files private.
+
+## Draft version review
+
+The [private draft versions guide](Draft_Versions/README.md) describes the separate local section editor and named version history. Open Draft versions from Design atelier. Backup is explicit and private; restored sections remain drafts and require the normal evidence and final export review. Existing approved resume files and renderer behavior are unchanged.

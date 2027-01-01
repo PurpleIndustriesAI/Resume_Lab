@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "purpose": "private_draft_backup",
+  "document": {
+    "schema": 1,
+    "documentId": "fictional_example",
+    "sections": [
+      {
+        "id": "summary",
+        "kind": "summary",
+        "title": "Professional summary",
+        "text": "Fictional candidate with technical documentation experience.",
+        "visible": true
+      },
+      {
+        "id": "private_note",
+        "kind": "custom",
+        "title": "Review note",
+        "text": "Fictional note awaiting evidence review.",
+        "visible": false
+      }
+    ]
+  },
+  "nextRevision": 3,
+  "versions": [
+    {
+      "revision": 1,
+      "label": "Fictional original",
+      "recordedAt": "2027-01-01T00:00:00.000Z",
+      "document": {
+        "schema": 1,
+        "documentId": "fictional_example",
+        "sections": [
+          {
+            "id": "summary",
+            "kind": "summary",
+            "title": "Professional summary",
+            "text": "Fictional candidate with laboratory documentation experience.",
+            "visible": true
+          }
+        ]
+      }
+    },
+    {
+      "revision": 2,
+      "label": "Fictional revision",
+      "recordedAt": "2027-01-01T00:01:00.000Z",
+      "document": {
+        "schema": 1,
+        "documentId": "fictional_example",
+        "sections": [
+          {
+            "id": "summary",
+            "kind": "summary",
+            "title": "Professional summary",
+            "text": "Fictional candidate with technical documentation experience.",
+            "visible": true
+          },
+          {
+            "id": "private_note",
+            "kind": "custom",
+            "title": "Review note",
+            "text": "Fictional note awaiting evidence review.",
+            "visible": false
+          }
+        ]
+      }
+    }
+  ]
+}

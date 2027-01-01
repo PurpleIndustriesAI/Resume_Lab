@@ -1,0 +1,15 @@
+# Draft versions index
+
+* [User guide and boundaries](README.md)
+* [Machine schema](../../schemas/draft-versions.schema.json)
+* [Pure source](../../public/draft-versions.mjs)
+* [Browser controller](../../public/draft-versions-ui.mjs)
+* [Browser page](../../public/draft-versions.html)
+* [Fictional regression tests](../../tests/draft-versions.test.mjs)
+* [Qwen instructions](QWEN.md)
+* [Knowledge wiki](LLM_WIKI.md)
+* [Mind map](MIND_MAP.md)
+* [Machine catalog](CATALOG.json)
+* [Fictional private backup example](../../examples/draft-versions.json)
+* [Local browser fixture](../../scripts/draft-versions-browser-test.py)
+* [Verification receipt](VERIFY.md)
