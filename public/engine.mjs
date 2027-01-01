@@ -1,4 +1,4 @@
-import {candidateProse,approvedProse,spelling,withheldCredential} from './Candidate_Prose.mjs';
+import {candidateProse,approvedProse,spelling,withheldCredential,credentialRecord,credentialClaimKinds,credentialClaimUnits,credentialIdentity,credentialAwardIdentities,credentialInlineUnresolved} from './Candidate_Prose.mjs';
 import {auditText} from './final-review.mjs';
 import {exactSignal} from './locale-policy.mjs';
 export const VERSION = '0.4.4';
@@ -13,31 +13,84 @@ export function phrase(text, term) {
   const esc = t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
   return new RegExp('(?:^|[^\\p{L}\\p{N}])'+esc+'(?=$|[^\\p{L}\\p{N}])','u').test(clean(text));
 }
+function validateCredentialEvidence(rows){
+  if(!Array.isArray(rows))throw Error('Invalid credential evidence rows.');
+  const ids=new Set();
+  for(const e of rows){if(!e||typeof e.id!=='string'||!e.id.trim()||ids.has(e.id))throw Error('Invalid credential evidence identity.');ids.add(e.id);}
+  for(const e of rows){
+    const hasClaim=Object.hasOwn(e,'credential'),hasNote=Object.hasOwn(e,'qualification'),hasLink=Object.hasOwn(e,'qualifiesEvidenceId');
+    if(hasClaim&&hasNote)throw Error('Credential and qualification records must be separate.');
+    const claim=hasClaim?credentialRecord(e.credential,e.statement):null;
+    const note=hasNote?credentialRecord(e.qualification,null,{qualification:true}):null;
+    if((claim||note)&&Object.hasOwn(e,'source')&&(typeof e.source!=='string'||(claim||note).source_ref!==e.source))throw Error('Credential source reference mismatch.');
+    if(hasNote&&!hasLink)throw Error('Private qualification requires an exact award relationship.');
+    if(hasLink){
+      const target=rows.find(v=>v.id===e.qualifiesEvidenceId);
+      if(typeof e.qualifiesEvidenceId!=='string'||!target||target===e)throw Error('Invalid credential qualification relationship.');
+      const kinds=credentialClaimKinds(target.statement);
+      if(note?(!kinds.length||(note.kind!=='generic'&&!kinds.includes(note.kind))):!withheldCredential(target.statement,e.statement))throw Error('Invalid credential qualification relationship.');
+    }
+  }
+  return true;
+}
 export function validate(job, profile) {
   if (!job || !profile || !Array.isArray(job.requirements) || !Array.isArray(profile.evidence)) throw Error('Job requirements and profile evidence arrays are required.');
   if (job.requirements.length > 200 || profile.evidence.length > 500) throw Error('Input exceeds item limit.');
   const ids = new Set();
   for(const e of profile.evidence){if(!str(e.id)||ids.has(e.id)||!str(e.statement)||!Object.hasOwn(levels,e.status)||typeof e.publicSafe!=='boolean'||!Array.isArray(e.terms)||!e.terms.every(x=>typeof x==='string')) throw Error('Invalid or duplicate evidence item.'); ids.add(e.id);}
+  validateCredentialEvidence(profile.evidence);
   const rids = new Set();
   for(const r of job.requirements){if(!str(r.id)||rids.has(r.id)||!str(r.term)||!['mandatory','preferred'].includes(r.kind)||!Array.isArray(r.evidenceIds)||r.evidenceIds.some(x=>!ids.has(x)))throw Error('Invalid requirement or unknown evidence reference.');rids.add(r.id);}
   for(const g of arr(job.gates)){if(!str(g.name)||!states.includes(g.status))throw Error('Invalid gate.');}
   return true;
 }
 // Evaluate caveats before selecting evidence so a filtered row cannot orphan an award.
-function documentEvidence(profile, exact) {
+export function documentEvidence(profile, exact) {
+  validateCredentialEvidence(profile.evidence);
   const approved = [], withheld = [];
-  for (const [index,e] of profile.evidence.entries()) {
+  // Explicit qualification identity wins over positional inference. Only private
+  // source relationships govern output; no qualification metadata is exported.
+  const limitedIds=new Set();
+  for(const [index,note] of profile.evidence.entries()) {
+    if(Object.hasOwn(note,'qualifiesEvidenceId')) { limitedIds.add(note.qualifiesEvidenceId); continue; }
+    for(const candidate of profile.evidence)
+      if(candidate!==note && withheldCredential(candidate.statement,note.statement)) limitedIds.add(candidate.id);
+  }
+  // Resolve every source row before filtering disclosure or confidence.
+  // A private typed unresolved row still constrains an identical legacy import.
+  const incomplete = values => values.some(value=>/^(?:false|no|incomplete|unfinished|not awarded|not completed|not earned|not conferred|not graduated|never completed|never awarded)$/i.test(String(value)));
+  for (const e of profile.evidence) {
+    const structured=Object.hasOwn(e,'credential')?credentialRecord(e.credential,e.statement):null;
+    if ((structured!==null&&structured.status!=='earned') || credentialInlineUnresolved(e.statement) ||
+      (e.category==='credential' && ((incomplete([e.awarded,e.completed]) && withheldCredential(e.statement,'Not completed')) ||
+        (incomplete([e.graduated]) && withheldCredential(e.statement,'Did not graduate')) ||
+        (incomplete([e.degreeAwarded,e.degreeStatus]) && withheldCredential(e.statement,'No degree'))))) limitedIds.add(e.id);
+  }
+  const blocked=new Set(profile.evidence.filter(e=>limitedIds.has(e.id)).flatMap(e=>credentialAwardIdentities(e.statement)));
+  for (const e of profile.evidence) {
+    if (credentialAwardIdentities(e.statement).some(key=>blocked.has(key)))limitedIds.add(e.id);
+  }
+  for (const e of profile.evidence) {
+    if (limitedIds.has(e.id)||Object.hasOwn(e,'qualifiesEvidenceId')) { withheld.push(e.id); continue; }
     if (!e.publicSafe || !['verified','supported'].includes(e.status)) continue;
-    const next = profile.evidence[index+1];
-    const incomplete = [e.graduated,e.awarded,e.completed,e.degreeAwarded,e.degreeStatus]
-      .some(value=>/^(?:false|no|incomplete|unfinished|not awarded|not completed)$/i.test(String(value)));
-    const limited = (next && withheldCredential(e.statement,next.statement)) ||
-      (e.category==='credential' && incomplete && withheldCredential(e.statement,'No degree'));
-    const prose = limited ? '' : candidateProse(e.statement,exact).trim();
+    const prose = candidateProse(e.statement,exact).trim();
     if (prose) approved.push({...e,prose});
     else withheld.push(e.id);
   }
   return {approved,withheld};
+}
+
+// An edited or summary credential claim requires a matching affirmative source
+// record. Legacy evidence confidence remains user supplied; it is not an issuer attestation.
+function credentialLineSupported(line,approved){
+ if(!credentialClaimUnits(line).length)return true;
+ const identity=credentialIdentity;
+ const supplied=new Set(approved.flatMap(e=>e.prose.split('\n')).map(identity).filter(Boolean));
+ if(supplied.has(identity(line)))return true;
+ // A composed line may join exact independently supported source statements.
+ // A matching kind, substring or newly appended issuer cannot establish an award.
+ const parts=line.split(/[,;|]|\s+(?:and|&)\s+/i).map(identity).filter(Boolean);
+ return parts.length>1&&parts.every(part=>supplied.has(part));
 }
 
 export function generate(job, profile){
@@ -49,7 +102,7 @@ export function generate(job, profile){
   const write = text => candidateProse(str(text),exact).trim();
   const bullets = items => items.flatMap(e=>e.prose.split('\n'))
     .map(line=>line.trim().replace(/^•\s*/, '')).filter(Boolean).map(line=>'• '+line);
-  const summary = write(profile.summary);
+  const summary = write(profile.summary).split(/\r?\n/).filter(line=>credentialLineSupported(line,allowed)).join('\n');
   const experience = bullets(chosen.filter(e=>e.category!=='credential'));
   const education = bullets(allowed.filter(e=>e.category==='credential'));
   const blocks = [write(profile.displayName)||'Applicant', write(job.title)||'Target role', write(profile.contact)];
@@ -88,6 +141,7 @@ export function evaluate(job,profile,resume,review={}){
   const counted=rows.filter(r=>r.applicable!==false);const complete=counted.every(r=>r.points!==null);const possible=counted.reduce((s,r)=>s+r.max,0);
   const score=complete?Math.round(counted.reduce((s,r)=>s+r.points,0)*1000/possible)/10:null;
   const reasons=[];if(hidden)reasons.push('Hidden or directional control characters require review.');if(forbidden.length)reasons.push('Restricted terms found.');if(gateStatus!=='PASS')reasons.push('Eligibility gates unresolved or failed.');if(!complete)reasons.push('Assessment incomplete.');if(matrix.some(r=>r.kind==='mandatory'&&r.credit<1))reasons.push('Mandatory skill evidence or terminology incomplete.');if(!review.confidentialityReviewed)reasons.push('Confidentiality review not confirmed.');if(!review.extractionChecked)reasons.push('Document extraction not confirmed.');if(!structural)reasons.push('Required headings or minimum text structure missing.');if(!str(review.notes))reasons.push('Review rationale missing.');
+  if(resume.split(/\r?\n/).some(line=>![str(job.title),str(profile.displayName)].includes(line.trim())&&!credentialLineSupported(line,approved)))reasons.push('Credential evidence requires private review.');
   const editorial=auditText(resume,exact); if(editorial.blocked)reasons.push('Editorial blockers must be resolved.'); if(score!==null&&score<90)reasons.push('Internal 90 point release threshold not met.');
   return {version:VERSION,score,rows,withheldEvidenceIds:withheld,matrix,gates,gateStatus,editorial,blockedTermsFound:forbidden,readyForHumanApproval:reasons.length===0,reasons,reviewNotes:str(review.notes),notice:'Internal rubric only. Not a commercial ATS, hiring prediction or immigration determination. Evidence statuses and review ratings are user supplied.'};
 }
