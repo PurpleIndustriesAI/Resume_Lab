@@ -1,0 +1,361 @@
+{
+  "schemaVersion": 1,
+  "galleryVersion": "0.1.0",
+  "fictional": true,
+  "authorModel": "Astra source worker, OpenAI assistant exact served model unavailable",
+  "sourceParent": "83ba85426c0011db7dacc2de6e97e1a952e44c0e",
+  "samples": [
+    {
+      "id": "IT_Support",
+      "label": "A",
+      "tags": [
+        "entry level",
+        "IT support",
+        "projects",
+        "coursework"
+      ],
+      "portfolioVideo": null,
+      "design": {
+        "id": "violet-arc",
+        "motif": "minimal",
+        "palette": "violet",
+        "paper": "A4",
+        "language": "en-US"
+      },
+      "profile": {
+        "displayName": "Fictional Applicant A",
+        "contact": "",
+        "summary": "Practical interest in user support, careful documentation and structured problem solving.",
+        "blockedTerms": [
+          "RESTRICTED_FIXTURE"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "statement": "Built a small Python inventory exercise from fictional equipment records and checked the output for missing fields.",
+            "status": "verified",
+            "publicSafe": true,
+            "category": "project",
+            "terms": [
+              "Python"
+            ],
+            "source": "Fictional sample record"
+          },
+          {
+            "id": "e2",
+            "statement": "Practiced troubleshooting a simulated help desk ticket and wrote documentation of symptoms, checks and resolution.",
+            "status": "verified",
+            "publicSafe": true,
+            "category": "project",
+            "terms": [
+              "troubleshooting",
+              "documentation"
+            ],
+            "source": "Fictional sample record"
+          },
+          {
+            "id": "e3",
+            "statement": "Organized a sample device setup checklist with clear steps and a final verification section.",
+            "status": "verified",
+            "publicSafe": true,
+            "category": "project",
+            "terms": [
+              "checklist"
+            ],
+            "source": "Fictional sample record"
+          },
+          {
+            "id": "e4",
+            "statement": "Completed an introductory networking coursework exercise using a fictional network diagram.",
+            "status": "verified",
+            "publicSafe": true,
+            "category": "credential",
+            "terms": [
+              "networking"
+            ],
+            "source": "Fictional sample record"
+          }
+        ]
+      },
+      "job": {
+        "title": "Applying for Junior IT Support (sample)",
+        "company": "Fictional employer",
+        "source": "Fictional target exercise",
+        "requirements": [
+          {
+            "id": "r1",
+            "term": "Python",
+            "kind": "preferred",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "id": "r2",
+            "term": "troubleshooting",
+            "kind": "mandatory",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "id": "r3",
+            "term": "documentation",
+            "kind": "mandatory",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "id": "r4",
+            "term": "checklist",
+            "kind": "preferred",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "name": "Actual job eligibility",
+            "status": "unknown",
+            "reason": "Fictional example only"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Office_Operations",
+      "label": "B",
+      "tags": [
+        "entry level",
+        "office operations",
+        "volunteer",
+        "coursework"
+      ],
+      "portfolioVideo": null,
+      "design": {
+        "id": "violet-arc",
+        "motif": "minimal",
+        "palette": "violet",
+        "paper": "A4",
+        "language": "en-US"
+      },
+      "profile": {
+        "displayName": "Fictional Applicant B",
+        "contact": "",
+        "summary": "Organized records, clear written communication and dependable planning through practice projects and volunteer exercises.",
+        "blockedTerms": [
+          "RESTRICTED_FIXTURE"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "statement": "Prepared a spreadsheet template for fictional supply records and checked entries against a sample inventory list.",
+            "status": "verified",
+            "publicSafe": true,
+            "category": "project",
+            "terms": [
+              "spreadsheet",
+              "inventory"
+            ],
+            "source": "Fictional sample record"
+          },
+          {
+            "id": "e2",
+            "statement": "Created a simple calendar and task checklist for planning a fictional community event.",
+            "status": "verified",
+            "publicSafe": true,
+            "category": "volunteer",
+            "terms": [
+              "calendar",
+              "planning"
+            ],
+            "source": "Fictional sample record"
+          },
+          {
+            "id": "e3",
+            "statement": "Wrote a concise meeting summary and organized documents using a consistent naming system.",
+            "status": "verified",
+            "publicSafe": true,
+            "category": "project",
+            "terms": [
+              "meeting summary",
+              "documents"
+            ],
+            "source": "Fictional sample record"
+          },
+          {
+            "id": "e4",
+            "statement": "Completed a sample office administration coursework exercise on accurate records and scheduling.",
+            "status": "verified",
+            "publicSafe": true,
+            "category": "credential",
+            "terms": [
+              "administration"
+            ],
+            "source": "Fictional sample record"
+          }
+        ]
+      },
+      "job": {
+        "title": "Applying for Office Operations Assistant (sample)",
+        "company": "Fictional employer",
+        "source": "Fictional target exercise",
+        "requirements": [
+          {
+            "id": "r1",
+            "term": "spreadsheet",
+            "kind": "mandatory",
+            "evidenceIds": [
+              "e1"
+            ]
+          },
+          {
+            "id": "r2",
+            "term": "planning",
+            "kind": "mandatory",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "id": "r3",
+            "term": "documents",
+            "kind": "preferred",
+            "evidenceIds": [
+              "e3"
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "name": "Actual job eligibility",
+            "status": "unknown",
+            "reason": "Fictional example only"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Workshop_Trainee",
+      "label": "C",
+      "tags": [
+        "entry level",
+        "workshop trainee",
+        "training",
+        "coursework"
+      ],
+      "portfolioVideo": null,
+      "design": {
+        "id": "violet-arc",
+        "motif": "minimal",
+        "palette": "violet",
+        "paper": "A4",
+        "language": "en-US"
+      },
+      "profile": {
+        "displayName": "Fictional Applicant C",
+        "contact": "",
+        "summary": "Careful approach to workshop learning, organized tools and accurate records through supervised classroom exercises.",
+        "blockedTerms": [
+          "RESTRICTED_FIXTURE"
+        ],
+        "evidence": [
+          {
+            "id": "e1",
+            "statement": "Reviewed a low voltage training diagram and identified labeled components during a classroom exercise.",
+            "status": "verified",
+            "publicSafe": true,
+            "category": "project",
+            "terms": [
+              "training diagram",
+              "components"
+            ],
+            "source": "Fictional sample record"
+          },
+          {
+            "id": "e2",
+            "statement": "Prepared a sample workshop tool inventory and organized missing item records for instructor review.",
+            "status": "verified",
+            "publicSafe": true,
+            "category": "project",
+            "terms": [
+              "inventory",
+              "records"
+            ],
+            "source": "Fictional sample record"
+          },
+          {
+            "id": "e3",
+            "statement": "Practiced writing a short inspection checklist for fictional equipment with attention to accuracy.",
+            "status": "verified",
+            "publicSafe": true,
+            "category": "project",
+            "terms": [
+              "inspection checklist"
+            ],
+            "source": "Fictional sample record"
+          },
+          {
+            "id": "e4",
+            "statement": "Completed a classroom safety awareness exercise using a fictional workshop scenario.",
+            "status": "verified",
+            "publicSafe": true,
+            "category": "credential",
+            "terms": [
+              "safety awareness"
+            ],
+            "source": "Fictional sample record"
+          }
+        ]
+      },
+      "job": {
+        "title": "Applying for Workshop Trainee (sample)",
+        "company": "Fictional employer",
+        "source": "Fictional target exercise",
+        "requirements": [
+          {
+            "id": "r1",
+            "term": "inventory",
+            "kind": "mandatory",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "id": "r2",
+            "term": "records",
+            "kind": "mandatory",
+            "evidenceIds": [
+              "e2"
+            ]
+          },
+          {
+            "id": "r3",
+            "term": "inspection checklist",
+            "kind": "preferred",
+            "evidenceIds": [
+              "e3"
+            ]
+          },
+          {
+            "id": "r4",
+            "term": "training diagram",
+            "kind": "preferred",
+            "evidenceIds": [
+              "e1"
+            ]
+          }
+        ],
+        "gates": [
+          {
+            "name": "Actual job eligibility",
+            "status": "unknown",
+            "reason": "Fictional example only"
+          }
+        ]
+      }
+    }
+  ]
+}
