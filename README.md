@@ -45,6 +45,10 @@ Browse `/design-catalog.html` for 30 synthetic design previews. Read `docs/INTER
 ## 0.4 design and editorial review
 60 selectable design families, paired light/dark HTML exports, script-specific font fallbacks, 28 motif tokens, original role sample library under `examples/role-samples/`. Local editorial audit checks placeholders, template labels, repetitive language and controls without rewriting or removing provenance. Reviewed export requires internal score >=90 and all existing gates; draft remains available. See `docs/UPSTREAM-REVIEW.md`, `docs/ROLE-DESIGN-POLICIES.md`. No third-party code integrated; no external calls.
 
+## Successful resume research
+
+See the [real public successful resume case archive](examples/Successful_Resumes/README.md) for original creator source links, reported outcomes and transferable design principles. The [fictional practice gallery](examples/Entry_Level/README.md) remains separate.
+
 ## Optional wording assistant
 Optional English wording suggestions with per-edit approval. Native-language review is required for other locales. See [security and integration gates](docs/HUMANIZER.md). No external humanizer is installed or enabled.
 

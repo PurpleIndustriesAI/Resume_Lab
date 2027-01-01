@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "job": "RESUMELAB-SUCCESSFUL-RESUMES-A1",
+  "reviewed_utc": "2027-01-01",
+  "model": "Astra source research, exact served model unavailable",
+  "evidence_codes": {
+    "creator_page_document_reference": "Original creator page opened; creator describes their actual application document and supplies its link or image reference. Document bytes and visual layout were not independently inspected.",
+    "creator_index_metadata": "Original creator video indexed description and chapter headings retrieved; direct video page inaccessible. No frames, audio, transcript or document inspected.",
+    "coaching_testimonial": "Provider published a reported outcome but no exact application document was linked to that outcome.",
+    "source_intake": "Source identified for later research; insufficient direct document and outcome evidence."
+  },
+  "cases": [
+    {
+      "id": "SR-001",
+      "creator": "YK Sugi (CS Dojo)",
+      "source_url": "https://medium.com/cs-dojo/heres-the-resume-i-used-to-get-a-job-at-google-as-a-software-engineer-26516526f29a",
+      "published_date": "2018-07-24",
+      "date_precision": "day",
+      "industry": "software engineering",
+      "seniority": "unspecified",
+      "outcomes": [{"employer": "Google", "stage": "hire_reported", "role": "software engineer"}],
+      "coverage": "creator_page_document_reference",
+      "independent_employer_confirmation": false,
+      "lessons": ["Distinguish the actual historical application version from later editorial suggestions.", "Use standard sections and explain unfamiliar technical terminology in context."],
+      "tags": ["software", "engineering", "creator_document", "reported_hire", "historical_version"]
+    },
+    {
+      "id": "SR-002",
+      "creator": "Sarthak Dalal",
+      "source_url": "https://sarthakdalal28.github.io/posts/2025-11-01-resume-tips",
+      "published_date": "2025-11-01",
+      "date_precision": "day",
+      "industry": "software engineering",
+      "seniority": "entry level",
+      "outcomes": [{"employer": "Google", "stage": "hire_reported", "role": "software developer"}, {"employer": "Amazon", "stage": "interview_reported", "role": "software applications"}, {"employer": "Meta", "stage": "assessment_reported", "role": "software applications"}],
+      "coverage": "creator_page_document_reference",
+      "independent_employer_confirmation": false,
+      "lessons": ["For the author's early career context, a concise single column format and a short list of relevant projects worked well.", "Maintain separate versions for software and data roles; prioritize truthful measured outcomes.", "The author favored education and skills near the top for new graduate applications, not as a universal rule."],
+      "tags": ["software", "entry_level", "single_column", "role_specific", "reported_hire", "reported_interview", "reported_assessment"]
+    },
+    {
+      "id": "SR-003",
+      "creator": "Azalea Sutanto",
+      "source_url": "https://medium.com/@azaleaphangsoa/crafting-your-first-product-resume-e332cfe2fdcd",
+      "published_date": "2020-04-14",
+      "date_precision": "day",
+      "industry": "product management",
+      "seniority": "entry level",
+      "outcomes": [{"employer": "Loblaw Digital", "stage": "offer_reported", "role": "associate product manager internship"}, {"employer": "Splunk", "stage": "role_landed_reported", "role": "product manager, 2020"}],
+      "coverage": "creator_page_document_reference",
+      "independent_employer_confirmation": false,
+      "lessons": ["The creator publishes two distinct versions and distinguishes their reported outcomes.", "Translate technical contributions into customer or business value.", "Identify a project accomplishment that can support a truthful interview explanation."],
+      "tags": ["product_management", "entry_level", "internship", "version_comparison", "reported_offer", "reported_role"]
+    },
+    {
+      "id": "SR-004",
+      "creator": "Amy Miller",
+      "source_url": "https://www.linkedin.com/posts/amymil_resumetips-resumes-resumewriting-activity-7086794921147273216-X9OY",
+      "published_date": null,
+      "date_precision": "relative_only",
+      "industry": "recruiting",
+      "seniority": "experienced",
+      "outcomes": [{"employer": "Amazon", "stage": "hire_reported", "role": "recruiting, Project Kuiper"}],
+      "coverage": "creator_page_document_reference",
+      "independent_employer_confirmation": false,
+      "lessons": ["The latest displayed version is associated with Amazon; the creator also reports earlier Microsoft and Google hires without establishing identical document bytes.", "Favor readable typography and simple Word formatting; the creator suggests strengthening accomplishment measures."],
+      "tags": ["recruiting", "experienced", "simple_format", "reported_hire", "relative_date"]
+    },
+    {
+      "id": "SR-005",
+      "creator": "Tamer Shaheen",
+      "source_url": "https://www.youtube.com/watch?v=3iGPt52OpwQ",
+      "published_date": "2022-04-22",
+      "date_precision": "day",
+      "industry": "mechanical engineering",
+      "seniority": "entry level",
+      "outcomes": [{"employer": null, "stage": "offer_reported", "role": "first full time mechanical design engineer"}],
+      "coverage": "creator_index_metadata",
+      "independent_employer_confirmation": false,
+      "lessons": ["The creator credits a resume and portfolio together, not the document alone.", "Indexed chapter headings identify experience, skills, projects, education and portfolio; their actual layout is not available from this route."],
+      "tags": ["mechanical_engineering", "entry_level", "portfolio", "reported_offer", "partial_coverage"]
+    }
+  ],
+  "intake": [
+    {
+      "id": "SI-001",
+      "creator": "TechTalk UK",
+      "source_url": "https://techtalkuk.co/",
+      "coverage": "coaching_testimonial",
+      "note": "Public provider page reports software engineering and customer success outcomes; no exact application CV is tied to those outcomes."
+    },
+    {
+      "id": "SI-002",
+      "creator": "TechTalk UK",
+      "source_url": "https://www.instagram.com/reel/DbJQVAVIUhr/",
+      "coverage": "source_intake",
+      "note": "Existing Entry Level gallery records a prior caption observation about a concise CV and optional video. The direct public route was inaccessible during this review. No outcome or actual resume is established."
+    }
+  ]
+}
