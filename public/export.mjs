@@ -1,3 +1,4 @@
+import {approvedProse} from './Candidate_Prose.mjs';
 // Minimal deterministic OOXML package. No macros, hyperlinks, remote resources or personal metadata.
 const enc=new TextEncoder();
 export const escapeXml=s=>String(s).replace(/[^\u0009\u000a\u000d\u0020-\ud7ff\ue000-\ufffd\u{10000}-\u{10ffff}]/gu,'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
@@ -5,8 +6,9 @@ function crc32(bytes){let n=0xffffffff;for(const b of bytes){n^=b;for(let j=0;j<
 function buffer(n){const a=new Uint8Array(n),v=new DataView(a.buffer);return {a,u16:(i,x)=>v.setUint16(i,x,true),u32:(i,x)=>v.setUint32(i,x,true)};}
 function zip(entries){let offset=0;const blocks=[],central=[];for(const [name,text] of entries){const n=enc.encode(name),d=enc.encode(text),crc=crc32(d);const l=buffer(30);l.u32(0,0x04034b50);l.u16(4,20);l.u16(6,0x800);l.u16(12,33);l.u32(14,crc);l.u32(18,d.length);l.u32(22,d.length);l.u16(26,n.length);blocks.push(l.a,n,d);const c=buffer(46);c.u32(0,0x02014b50);c.u16(4,20);c.u16(6,20);c.u16(8,0x800);c.u16(14,33);c.u32(16,crc);c.u32(20,d.length);c.u32(24,d.length);c.u16(28,n.length);c.u32(42,offset);central.push(c.a,n);offset+=30+n.length+d.length;}const end=buffer(22);end.u32(0,0x06054b50);end.u16(8,entries.length);end.u16(10,entries.length);end.u32(12,central.reduce((s,b)=>s+b.length,0));end.u32(16,offset);const all=[...blocks,...central,end.a];const out=new Uint8Array(all.reduce((s,b)=>s+b.length,0));let pos=0;for(const b of all){out.set(b,pos);pos+=b.length;}return out;}
 const xml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
-export function docx(text,variant='ats'){
+export function docx(text,variant='ats',exact){
  if(typeof text!=='string'||text.length>200000)throw Error('Resume exceeds size limit');if(!['ats','visual'].includes(variant))throw Error('Unknown document variant');
+ approvedProse(text,exact);
  const color=variant==='visual'?'513487':'222222';
  const lines=text.split(/\r?\n/).filter(x=>x.trim());
  const paragraphs=lines.map((line,i)=>{const head=/^(PROFESSIONAL SUMMARY|EXPERIENCE AND SELECTED PROJECTS|EDUCATION AND CREDENTIALS|WORK EXPERIENCE|TECHNICAL SKILLS)$/i.test(line.trim());const sz=i===0?34:head?23:21;const heading=i===0||head;return `<w:p><w:pPr><w:spacing w:after="${head?120:90}" w:before="${head?160:0}"/><w:keepLines/>${heading?'<w:keepNext/>':''}</w:pPr><w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial"/><w:sz w:val="${sz}"/><w:color w:val="${heading?color:'222222'}"/>${heading?'<w:b/>':''}</w:rPr><w:t xml:space="preserve">${escapeXml(line)}</w:t></w:r></w:p>`;}).join('');

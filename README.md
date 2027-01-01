@@ -1,5 +1,9 @@
 # Violet Relay Resume Lab
 
+[Candidate document rules and examples](docs/Candidate_Prose/README.md)
+
+[Candidate prose and posting format integration](docs/Candidate_Prose/Posting_Format_Integration.md)
+
 Resume creation and evidence review for Purple Industries and Violet Relay. MIT licensed, with no external runtime dependencies. A browser-based resume workspace with Expedient Employment integration.
 
 ## Match the posting format

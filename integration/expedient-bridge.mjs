@@ -40,7 +40,7 @@ export function dispatchExpedient(req) {
       status: 'OK',
       result: {
         name: 'violet-relay-resume-lab',
-        version: '0.4.1',
+        version: '0.4.4',
         contracts: HYGIENE_CONTRACTS,
       },
       sideEffects: false,

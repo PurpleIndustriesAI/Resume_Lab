@@ -9,7 +9,7 @@ import { rustStatus } from '../../integration/rust-bridge.mjs';
 export const MANIFEST = Object.freeze({
   schema: 1,
   name: 'cli-anything-resume-lab',
-  version: '0.4.1',
+  version: '0.4.4',
   application: 'Violet Relay Resume Lab',
   license: 'MIT',
   network: false,
@@ -99,7 +99,7 @@ export function runArgv(argv) {
       const profile = JSON.parse(readFileSync(flags.profile, 'utf8'));
       const payload = { job, profile };
       if (cmd === 'evaluate') {
-        payload.resume = flags.resume ? readFileSync(flags.resume, 'utf8') : dispatchExpedient({ version: 1, requestId: 'gen', operation: 'generate', payload }).result.text;
+        payload.resume = flags.resume ? readFileSync(flags.resume, 'utf8') : dispatchExpedient({ version: 1, requestId: 'gen', operation: 'generate', payload }).result;
         payload.review = { approved: Boolean(flags.approved) };
       }
       const res = dispatchExpedient({ version: 1, requestId: `cli-${cmd}`, operation: cmd, payload });

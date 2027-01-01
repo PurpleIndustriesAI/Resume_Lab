@@ -1,0 +1,127 @@
+{
+  "id": "RL_PROSE_001",
+  "category": "Candidate documents",
+  "status": "Regression tests added",
+  "tags": [
+    "writing",
+    "evidence",
+    "export",
+    "privacy"
+  ],
+  "model": "Codex based on GPT 6",
+  "work": "Source review, implementation, tests and verification",
+  "tests": [
+    "tests/Candidate_Prose.test.mjs"
+  ],
+  "next_action": "Inspect final wording against the approved record before sharing.",
+  "correction_a2": {
+    "model": "Astra source worker, exact served model unavailable",
+    "status": "source candidate pending independent review",
+    "scope": "extended credential qualifiers, exact technical identifiers, existing affirmative writing and export preservation",
+    "tests": [
+      "tests/Candidate_Prose_A2_literal.test.mjs",
+      "tests/Candidate_Prose_A2_controls.test.mjs"
+    ],
+    "native": false
+  },
+  "correction_a3": {
+    "model": "Astra source worker, exact served model unavailable",
+    "status": "source candidate pending independent review",
+    "scope": "typed and contextual qualification relationships, independently supported credentials and coursework, six output checks",
+    "tests": [
+      "tests/Candidate_Prose_A3_literal.test.mjs",
+      "tests/Candidate_Prose_A3_controls.test.mjs"
+    ],
+    "native": false
+  },
+  "correction_a4": {
+    "model": "Astra source worker, exact served model unavailable",
+    "status": "source candidate pending independent review",
+    "scope": "order independent qualification relationships, generic credential caveats, exact links, six output checks",
+    "tests": [
+      "tests/Candidate_Prose_A4_literal.test.mjs",
+      "tests/Candidate_Prose_A4_controls.test.mjs"
+    ],
+    "native": false
+  },
+  "correction_a5": {
+    "model": "Astra source worker, exact served model unavailable",
+    "status": "source candidate pending independent review",
+    "scope": "shared compositional award qualification grammar, independent credential types, exact links, six output checks",
+    "tests": [
+      "tests/Candidate_Prose_A5_literal.test.mjs",
+      "tests/Candidate_Prose_A5_controls.test.mjs"
+    ],
+    "native": false
+  },
+  "correction_a6": {
+    "model": "Astra source worker, exact served model unavailable",
+    "status": "source candidate pending independent review",
+    "scope": "structured award status and source provenance, actual intake and matching, six output checks",
+    "tests": [
+      "tests/Candidate_Prose_A6_literal.test.mjs",
+      "tests/Candidate_Prose_A6_controls.test.mjs"
+    ],
+    "native": false
+  },
+  "correction_a7": {
+    "model": "Astra source worker, exact served model unavailable",
+    "status": "source candidate pending independent review",
+    "scope": "exact award identity and supported source selection before scoring and rendering",
+    "tests": [
+      "tests/Candidate_Prose_A7_literal.test.mjs",
+      "tests/Candidate_Prose_A7_controls.test.mjs"
+    ],
+    "native": false
+  },
+  "correction_a8": {
+    "model": "Astra source worker, exact served model unavailable",
+    "status": "source candidate pending independent review",
+    "scope": "canonical duplicate award source identity, private uncertainty before disclosure confidence and matching",
+    "tests": [
+      "tests/Candidate_Prose_A8_literal.test.mjs",
+      "tests/Candidate_Prose_A8_controls.test.mjs"
+    ],
+    "native": false
+  },
+  "correction_a9": {
+    "model": "Astra source worker, exact served model unavailable",
+    "status": "source candidate pending independent review",
+    "scope": "exact mixed source boundaries and preserved issuer identity",
+    "tests": [
+      "tests/Candidate_Prose_A9_literal.test.mjs",
+      "tests/Candidate_Prose_A9_controls.test.mjs"
+    ],
+    "native": false
+  },
+  "correction_a10": {
+    "model": "Astra source worker, exact served model unavailable",
+    "status": "source candidate pending independent review",
+    "scope": "contiguous issuer metadata and explicit semicolon work boundaries",
+    "tests": [
+      "tests/Candidate_Prose_A10_literal.test.mjs",
+      "tests/Candidate_Prose_A10_controls.test.mjs"
+    ],
+    "native": false
+  },
+  "correction_a11": {
+    "model": "Astra source worker, exact served model unavailable",
+    "status": "source candidate pending independent review",
+    "scope": "institutional metadata cannot count as separate award or erase full issuer identity",
+    "tests": [
+      "tests/Candidate_Prose_A11_literal.test.mjs",
+      "tests/Candidate_Prose_A11_controls.test.mjs"
+    ],
+    "native": false
+  },
+  "correction_a12": {
+    "model": "Astra source worker, exact served model unavailable",
+    "status": "source candidate pending independent review",
+    "scope": "exact issuer initialism and reverse institutional metadata, genuine award unchanged",
+    "tests": [
+      "tests/Candidate_Prose_A12_literal.test.mjs",
+      "tests/Candidate_Prose_A12_controls.test.mjs"
+    ],
+    "native": false
+  }
+}
