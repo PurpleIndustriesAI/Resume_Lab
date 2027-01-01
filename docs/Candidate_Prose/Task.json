@@ -1,0 +1,17 @@
+{
+  "id": "RL_PROSE_001",
+  "category": "Candidate documents",
+  "status": "Regression tests added",
+  "tags": [
+    "writing",
+    "evidence",
+    "export",
+    "privacy"
+  ],
+  "model": "Codex based on GPT 6",
+  "work": "Source review, implementation, tests and verification",
+  "tests": [
+    "tests/Candidate_Prose.test.mjs"
+  ],
+  "next_action": "Inspect final wording against the approved record before sharing."
+}

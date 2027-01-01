@@ -1,3 +1,7 @@
+# 0.4.4 | Candidate documents
+
+Write from supported facts. Keep review notes separate. Apply the same wording checks during generation and export. Add a preview for pasted text and verify the draft returned through the CLI.
+
 # 0.4.3 | postings without preferred skills
 
 - Score a posting that names mandatory skills but no preferred skill. That part is marked as not applicable and the other parts are scaled to 100. Before, such a posting could never get a score, whatever the review said.

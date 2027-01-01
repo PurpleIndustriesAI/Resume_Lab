@@ -1,6 +1,7 @@
+import {candidateProse,approvedProse,spelling,withheldCredential} from './Candidate_Prose.mjs';
 import {auditText} from './final-review.mjs';
 import {exactSignal} from './locale-policy.mjs';
-export const VERSION = '0.4.3';
+export const VERSION = '0.4.4';
 const levels = {verified:1, supported:0.75, partial:0.4, transferable:0.25, unverified:0, 'not-satisfied':0};
 const states = ['pass','fail','unknown'];
 const str = (x) => typeof x === 'string' ? x.trim() : '';
@@ -22,36 +23,71 @@ export function validate(job, profile) {
   for(const g of arr(job.gates)){if(!str(g.name)||!states.includes(g.status))throw Error('Invalid gate.');}
   return true;
 }
+// Evaluate caveats before selecting evidence so a filtered row cannot orphan an award.
+function documentEvidence(profile, exact) {
+  const approved = [], withheld = [];
+  for (const [index,e] of profile.evidence.entries()) {
+    if (!e.publicSafe || !['verified','supported'].includes(e.status)) continue;
+    const next = profile.evidence[index+1];
+    const incomplete = [e.graduated,e.awarded,e.completed,e.degreeAwarded,e.degreeStatus]
+      .some(value=>/^(?:false|no|incomplete|unfinished|not awarded|not completed)$/i.test(String(value)));
+    const limited = (next && withheldCredential(e.statement,next.statement)) ||
+      (e.category==='credential' && incomplete && withheldCredential(e.statement,'No degree'));
+    const prose = limited ? '' : candidateProse(e.statement,exact).trim();
+    if (prose) approved.push({...e,prose});
+    else withheld.push(e.id);
+  }
+  return {approved,withheld};
+}
+
 export function generate(job, profile){
   validate(job,profile);
-  const allowed = profile.evidence.filter(e=>e.publicSafe && ['verified','supported'].includes(e.status));
+  const exact = spelling(profile);
+  const {approved:allowed} = documentEvidence(profile,exact);
   const wanted = new Set(job.requirements.flatMap(r=>r.evidenceIds));
   const chosen = allowed.filter(e=>wanted.has(e.id));
-  const blocks = [str(profile.displayName)||'Applicant', str(job.title)||'Target role', str(profile.contact), 'PROFESSIONAL SUMMARY',str(profile.summary), 'EXPERIENCE AND SELECTED PROJECTS', ...chosen.filter(e=>e.category!=='credential').map(e=>'• '+e.statement), 'EDUCATION AND CREDENTIALS', ...allowed.filter(e=>e.category==='credential').map(e=>'• '+e.statement)];
-  return blocks.filter(Boolean).join('\n');
+  const write = text => candidateProse(str(text),exact).trim();
+  const bullets = items => items.flatMap(e=>e.prose.split('\n'))
+    .map(line=>line.trim().replace(/^•\s*/, '')).filter(Boolean).map(line=>'• '+line);
+  const summary = write(profile.summary);
+  const experience = bullets(chosen.filter(e=>e.category!=='credential'));
+  const education = bullets(allowed.filter(e=>e.category==='credential'));
+  const blocks = [write(profile.displayName)||'Applicant', write(job.title)||'Target role', write(profile.contact)];
+  if (summary) blocks.push('PROFESSIONAL SUMMARY',summary);
+  if (experience.length) blocks.push('EXPERIENCE AND SELECTED PROJECTS',...experience);
+  if (education.length) blocks.push('EDUCATION AND CREDENTIALS',...education);
+  return approvedProse(blocks.filter(Boolean).join('\n'),exact);
 }
 export function evaluate(job,profile,resume,review={}){
   validate(job,profile); resume=String(resume||'');
+  const exact=spelling(profile);
+  const {approved,withheld}=documentEvidence(profile,exact);
   const byId=new Map(profile.evidence.map(e=>[e.id,e]));
+  const excluded=new Set(withheld);
   const matrix=job.requirements.map(r=>{
-    const evidence=r.evidenceIds.map(id=>byId.get(id)).filter(e=>e.publicSafe && e.terms.some(t=>phrase(t,r.term)) && phrase(e.statement,r.term));
-    const match=phrase(resume,r.term); const confidence=Math.max(0,...evidence.map(e=>levels[e.status]));
-    return {id:r.id,term:r.term,kind:r.kind,exactMatch:match,evidenceIds:evidence.map(e=>e.id),confidence,credit:match?confidence:0};
+    const evidence=r.evidenceIds.map(id=>byId.get(id)).filter(e=>e.publicSafe && !excluded.has(e.id) && e.terms.some(t=>phrase(t,r.term)) && phrase(e.statement,r.term));
+    const match=phrase(resume,r.term);
+    // Separators may change. Keep the original literal result and evidence requirement.
+    const words = value => value.replace(/(\p{L})\p{Dash}(?=\p{L})/gu,'$1 ');
+    const equivalent = !match && !exact.has(r.term) && words(r.term)!==r.term && phrase(resume,words(r.term));
+    const confidence=Math.max(0,...evidence.map(e=>levels[e.status]));
+    return {id:r.id,term:r.term,kind:r.kind,exactMatch:match,separatorMatch:equivalent,evidenceIds:evidence.map(e=>e.id),confidence,credit:match||equivalent?confidence:0};
   });
   const cleaned=resume.normalize('NFKC').replace(/[\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g,'');
   const hidden=/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/.test(resume);
-  const forbidden=arr(profile.blockedTerms).filter(t=>str(t)&&phrase(cleaned,t));
+  const forbidden=arr(profile.blockedTerms).filter(t=>str(t)&&(phrase(cleaned,t)||phrase(cleaned,candidateProse(t,exact))));
   const gateList=arr(job.gates);const gates=gateList.length?gateList:[{name:'Mandatory eligibility review',status:'unknown'}];
   const gateStatus=gates.some(g=>g.status==='fail')?'NOT SATISFIED':gates.some(g=>g.status==='unknown'||!str(g.reason))?'CONDITIONAL':'PASS';
-  const headings=['PROFESSIONAL SUMMARY','EXPERIENCE AND SELECTED PROJECTS','EDUCATION AND CREDENTIALS'];
+  const headings=['PROFESSIONAL SUMMARY','EXPERIENCE AND SELECTED PROJECTS'];
+  if(approved.some(e=>e.category==='credential')) headings.push('EDUCATION AND CREDENTIALS');
   const structural=headings.every(h=>resume.includes(h))&&resume.length>150;
   const assess=(x,max)=>Number.isFinite(x)?Math.min(max,Math.max(0,x)):null;
   const mean=kind=>{const a=matrix.filter(r=>r.kind===kind);return a.length?a.reduce((s,r)=>s+r.credit,0)/a.length:null;};
   const mandatory=mean('mandatory'), preferred=mean('preferred');
-  const rows=[{name:'Document parsing',max:10,points:review.extractionChecked===true&&structural?10:structural?5:0,method:'Heading heuristic; external extraction must be confirmed manually.'},{name:'Mandatory skill coverage',max:25,points:mandatory===null?null:25*mandatory,method:'Exact term and linked evidence confidence.'},preferred===null&&mandatory!==null?{name:'Preferred skill coverage',max:10,points:null,applicable:false,method:'Not applicable: the posting names no preferred skill. The other parts are scaled to 100.'}:{name:'Preferred skill coverage',max:10,points:preferred===null?null:10*preferred,method:'Exact term and linked evidence confidence.'},{name:'Professional experience relevance',max:20,points:assess(review.relevance,20),method:'Human reviewed.'},{name:'Verifiable achievements',max:20,points:assess(review.achievements,20),method:'Human reviewed.'},{name:'Credential evidence',max:10,points:assess(review.credentials,10),method:'Human reviewed.'},{name:'Confidentiality and accuracy',max:5,points:forbidden.length?0:review.confidentialityReviewed===true?5:null,method:'Literal denylist plus manual review; not a guarantee.'}];
+  const rows=[{name:'Document parsing',max:10,points:review.extractionChecked===true&&structural?10:structural?5:0,method:'Heading heuristic; external extraction must be confirmed manually.'},{name:'Mandatory skill coverage',max:25,points:mandatory===null?null:25*mandatory,method:'Literal term or equivalent word spacing with linked evidence confidence.'},preferred===null&&mandatory!==null?{name:'Preferred skill coverage',max:10,points:null,applicable:false,method:'Not applicable: the posting names no preferred skill. The other parts are scaled to 100.'}:{name:'Preferred skill coverage',max:10,points:preferred===null?null:10*preferred,method:'Literal term or equivalent word spacing with linked evidence confidence.'},{name:'Professional experience relevance',max:20,points:assess(review.relevance,20),method:'Human reviewed.'},{name:'Verifiable achievements',max:20,points:assess(review.achievements,20),method:'Human reviewed.'},{name:'Credential evidence',max:10,points:assess(review.credentials,10),method:'Human reviewed.'},{name:'Confidentiality and accuracy',max:5,points:forbidden.length?0:review.confidentialityReviewed===true?5:null,method:'Literal denylist plus manual review; not a guarantee.'}];
   const counted=rows.filter(r=>r.applicable!==false);const complete=counted.every(r=>r.points!==null);const possible=counted.reduce((s,r)=>s+r.max,0);
   const score=complete?Math.round(counted.reduce((s,r)=>s+r.points,0)*1000/possible)/10:null;
   const reasons=[];if(hidden)reasons.push('Hidden or directional control characters require review.');if(forbidden.length)reasons.push('Restricted terms found.');if(gateStatus!=='PASS')reasons.push('Eligibility gates unresolved or failed.');if(!complete)reasons.push('Assessment incomplete.');if(matrix.some(r=>r.kind==='mandatory'&&r.credit<1))reasons.push('Mandatory skill evidence or terminology incomplete.');if(!review.confidentialityReviewed)reasons.push('Confidentiality review not confirmed.');if(!review.extractionChecked)reasons.push('Document extraction not confirmed.');if(!structural)reasons.push('Required headings or minimum text structure missing.');if(!str(review.notes))reasons.push('Review rationale missing.');
-  const editorial=auditText(resume); if(editorial.blocked)reasons.push('Editorial blockers must be resolved.'); if(score!==null&&score<90)reasons.push('Internal 90 point release threshold not met.');
-  return {version:VERSION,score,rows,matrix,gates,gateStatus,editorial,blockedTermsFound:forbidden,readyForHumanApproval:reasons.length===0,reasons,reviewNotes:str(review.notes),notice:'Internal rubric only. Not a commercial ATS, hiring prediction or immigration determination. Evidence statuses and review ratings are user supplied.'};
+  const editorial=auditText(resume,exact); if(editorial.blocked)reasons.push('Editorial blockers must be resolved.'); if(score!==null&&score<90)reasons.push('Internal 90 point release threshold not met.');
+  return {version:VERSION,score,rows,withheldEvidenceIds:withheld,matrix,gates,gateStatus,editorial,blockedTermsFound:forbidden,readyForHumanApproval:reasons.length===0,reasons,reviewNotes:str(review.notes),notice:'Internal rubric only. Not a commercial ATS, hiring prediction or immigration determination. Evidence statuses and review ratings are user supplied.'};
 }
