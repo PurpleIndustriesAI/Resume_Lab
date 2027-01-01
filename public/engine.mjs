@@ -1,3 +1,4 @@
+import {prepareProse} from './prose-policy.mjs';
 import {auditText} from './final-review.mjs';
 import {exactSignal} from './locale-policy.mjs';
 export const VERSION = '0.4.3';
@@ -27,7 +28,8 @@ export function generate(job, profile){
   const allowed = profile.evidence.filter(e=>e.publicSafe && ['verified','supported'].includes(e.status));
   const wanted = new Set(job.requirements.flatMap(r=>r.evidenceIds));
   const chosen = allowed.filter(e=>wanted.has(e.id));
-  const blocks = [str(profile.displayName)||'Applicant', str(job.title)||'Target role', str(profile.contact), 'PROFESSIONAL SUMMARY',str(profile.summary), 'EXPERIENCE AND SELECTED PROJECTS', ...chosen.filter(e=>e.category!=='credential').map(e=>'• '+e.statement), 'EDUCATION AND CREDENTIALS', ...allowed.filter(e=>e.category==='credential').map(e=>'• '+e.statement)];
+  const prepare = value=>prepareProse(value,profile.protectedTerms);
+  const blocks = [str(profile.displayName)||'Applicant', str(job.title)||'Target role', str(profile.contact), 'PROFESSIONAL SUMMARY',prepare(str(profile.summary)), 'EXPERIENCE AND SELECTED PROJECTS', ...chosen.filter(e=>e.category!=='credential').map(e=>'• '+prepare(e.statement)), 'EDUCATION AND CREDENTIALS', ...allowed.filter(e=>e.category==='credential').map(e=>'• '+prepare(e.statement))];
   return blocks.filter(Boolean).join('\n');
 }
 export function evaluate(job,profile,resume,review={}){
@@ -52,6 +54,6 @@ export function evaluate(job,profile,resume,review={}){
   const counted=rows.filter(r=>r.applicable!==false);const complete=counted.every(r=>r.points!==null);const possible=counted.reduce((s,r)=>s+r.max,0);
   const score=complete?Math.round(counted.reduce((s,r)=>s+r.points,0)*1000/possible)/10:null;
   const reasons=[];if(hidden)reasons.push('Hidden or directional control characters require review.');if(forbidden.length)reasons.push('Restricted terms found.');if(gateStatus!=='PASS')reasons.push('Eligibility gates unresolved or failed.');if(!complete)reasons.push('Assessment incomplete.');if(matrix.some(r=>r.kind==='mandatory'&&r.credit<1))reasons.push('Mandatory skill evidence or terminology incomplete.');if(!review.confidentialityReviewed)reasons.push('Confidentiality review not confirmed.');if(!review.extractionChecked)reasons.push('Document extraction not confirmed.');if(!structural)reasons.push('Required headings or minimum text structure missing.');if(!str(review.notes))reasons.push('Review rationale missing.');
-  const editorial=auditText(resume); if(editorial.blocked)reasons.push('Editorial blockers must be resolved.'); if(score!==null&&score<90)reasons.push('Internal 90 point release threshold not met.');
+  const editorial=auditText(resume,profile.protectedTerms); if(editorial.blocked)reasons.push('Editorial blockers must be resolved.'); if(score!==null&&score<90)reasons.push('Internal 90 point release threshold not met.');
   return {version:VERSION,score,rows,matrix,gates,gateStatus,editorial,blockedTermsFound:forbidden,readyForHumanApproval:reasons.length===0,reasons,reviewNotes:str(review.notes),notice:'Internal rubric only. Not a commercial ATS, hiring prediction or immigration determination. Evidence statuses and review ratings are user supplied.'};
 }

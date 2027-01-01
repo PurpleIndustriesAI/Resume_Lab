@@ -1,5 +1,15 @@
 # User guide and data contract
 
+## Table of contents
+
+* [Prepare a private application](#prepare-a-private-application)
+* [Schema](#schema)
+* [Strict rubric](#strict-rubric)
+* [ATS research basis](#ats-research-basis)
+* [v0.2 local intake and DOCX](#v02-local-intake-and-docx)
+* [Draft version review](#draft-version-review)
+* [Choose the format requested by the posting](#choose-the-format-requested-by-the-posting)
+
 ## Prepare a private application
 
 Use the fictional example to learn the schema. Copy it to a private encrypted folder outside the repository. Replace values with authorized, accurate information. Do not enter internal employer names, confidential procedures, source code or documents. Use descriptive project labels. Public-safe means approved for external disclosure, not public on the Internet.

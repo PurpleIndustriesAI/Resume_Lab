@@ -1,5 +1,11 @@
 # Resume generation and strict ATS evaluation
 
+## Table of contents
+
+* [Pipeline](#pipeline)
+* [Scoring (internal rubric, not actual ATS)](#scoring-internal-rubric-not-actual-ats)
+* [Evaluation improvement plan](#evaluation-improvement-plan)
+
 ## Pipeline
 1. Acquire exact target posting, employer, job location, timestamp, full responsibilities, required/preferred distinction, salary currency/range/pay periods and source link. Prefer official pages with numeric compensation. Verify current availability, sponsorship, source identity and salary before external use. If blocked, mark unavailable, never guess. One role per company in comparative correspondence. Do not scrape or bypass access controls.
 2. Build candidate evidence: employment dates, exact titles, role duties, technical systems, credentials (issued/expiry/renewal), coursework, projects, measured achievements, references and approved public descriptions. For every claim record source, date, locator, evidence confidence, public-safe review and contradiction status. Keep actual records in private workspace outside Git. Overlapping periods cannot be double-counted. Do not invent titles, degrees, years, metrics or certification validity. Never include protected attributes in scoring or ordinary resumes.

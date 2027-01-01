@@ -2,6 +2,25 @@
 
 Resume creation and evidence review for Purple Industries and Violet Relay. MIT licensed, with no external runtime dependencies. A browser-based resume workspace with Expedient Employment integration.
 
+## Table of contents
+
+* [Applicant voice and writing standards](docs/AUTHOR_PERSPECTIVE.md)
+
+* [Match the posting format](#match-the-posting-format)
+* [Complete generation workflow](#complete-generation-workflow)
+* [Implemented](#implemented)
+* [License](#license)
+* [Start (for authorized developer, NOT Freechain upload task)](#start-for-authorized-developer-not-freechain-upload-task)
+* [Read in order](#read-in-order)
+* [Status boundaries](#status-boundaries)
+* [0.3.0 review additions](#030-review-additions)
+* [0.4 design and editorial review](#04-design-and-editorial-review)
+* [Successful resume research](#successful-resume-research)
+* [Optional wording assistant](#optional-wording-assistant)
+* [Release readiness](#release-readiness)
+* [Engineering standards](#engineering-standards)
+* [Applicant voice and prose quality](#applicant-voice-and-prose-quality)
+
 ## Match the posting format
 
 [Posting format and export readiness](docs/Posting_Format/README.md) explains the new local format panel. Choose PDF, DOC, DOCX, HTML, link or form from actual posting evidence instead of treating every application as a Word document. Use the verified output route, preview the text, review the actual file, and retain known capability limits.
@@ -63,3 +82,13 @@ Native desktop and mobile packages require platform-specific build, installation
 ## Engineering standards
 
 See [Engineering standards](AGENTS.md) for naming, direct verification, security and publication requirements.
+
+## Applicant voice and prose quality
+
+Write the profile, cover letter and personal narrative in my first person voice. Use concise action verbs and implied first person in resume bullets. State what I actually did, the context and verified results. Avoid narrator phrases such as 'the owner reported' or 'the candidate said'. Keep provenance, evidence confidence, review notes and optional gaps in the private review record rather than the outward narrative.
+
+Use no discretionary hyphens, en dashes or em dashes in authored prose. Prefer natural wording, commas, complete sentences and date ranges written with 'to'. Preserve exact official names, identifiers, contact details, URLs, code, quoted text and required disclosures. Never change an exact job requirement or source fact to satisfy style. Review unfamiliar compounds rather than silently changing their meaning.
+
+Present verified education, coursework, training and credentials affirmatively. Do not invent a degree or completion status. Leave unnecessary deficit commentary out of optional resume narrative; answer required application questions and material eligibility disclosures accurately and completely. Review unresolved statements before release. Read [AI Prose](https://github.com/PurpleIndustriesAI/AI_Prose) for the canonical writing standards.
+
+[Applicant voice and writing standards](docs/AUTHOR_PERSPECTIVE.md).
