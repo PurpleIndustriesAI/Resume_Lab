@@ -1,0 +1,15 @@
+{
+  "id":"RESUMELAB_DRAFT_VERSIONS_A1",
+  "category":"Resume editing",
+  "status":"source_candidate",
+  "model":"Astra exact served variant unavailable",
+  "tags":["private_backup","version_history","structured_sections","review","Qwen"],
+  "source":"../../public/draft-versions.mjs",
+  "schema":"../../schemas/draft-versions.schema.json",
+  "fictional_example":"../../examples/draft-versions.json",
+  "test":"../../tests/draft-versions.test.mjs",
+  "browser_fixture":"../../scripts/draft-versions-browser-test.py",
+  "native":false,
+  "renderer_changed":false,
+  "external_submission":false
+}
