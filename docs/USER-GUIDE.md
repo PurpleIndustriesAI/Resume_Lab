@@ -39,3 +39,7 @@ Use the evidence interview to paste or load text from a base resume, owned Linke
 ## Draft version review
 
 The [private draft versions guide](Draft_Versions/README.md) describes the separate local section editor and named version history. Open Draft versions from Design atelier. Backup is explicit and private; restored sections remain drafts and require the normal evidence and final export review. Existing approved resume files and renderer behavior are unchanged.
+
+## Choose the format requested by the posting
+
+See [posting format and export readiness](Posting_Format/README.md). Save exact posting evidence and the requested format before using the matching preparation action. Existing export review and separate exact layout and extraction checks still apply.

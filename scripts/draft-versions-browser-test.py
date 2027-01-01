@@ -25,9 +25,14 @@ try:
         page.on("dialog",lambda dialog:dialog.accept())
         page.goto("http://127.0.0.1:8787/design-catalog.html")
         page.get_by_role("link",name="Draft versions").click()
+        page.wait_for_load_state("load")
+        page.locator("#kind option").first.wait_for(state="attached")
         page.locator("#sample").click()
+        page.get_by_text("Fictional draft loaded.",exact=True).wait_for()
+        assert page.locator("#sections article").count()==2
         page.locator("#label").fill("Original")
         page.locator("#save").click()
+        page.get_by_text("Version saved in this session.",exact=True).wait_for()
         page.locator("#sections textarea").first.fill("<script>Fictional marker</script>")
         assert "Fictional marker" in page.locator("#preview").inner_text()
         assert page.locator("#preview script").count()==0
@@ -42,6 +47,7 @@ try:
         page.locator("#restore").click()
         assert "Fictional systems specialist" in page.locator("#preview").inner_text()
         page.locator("#import").set_input_files(str(backup));page.locator("#load").click()
+        page.get_by_text("Private draft backup restored",exact=False).wait_for()
         assert "Private draft backup restored" in page.locator("#status").inner_text()
         assert "Fictional marker" not in page.locator("#preview").inner_text()
         page.locator("#sections input[type=checkbox]").first.check()

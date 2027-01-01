@@ -1,0 +1,13 @@
+{
+  "job": "RESUME-POSTING-FORMAT-A1",
+  "category": "Export and posting compatibility",
+  "tags": ["pdf", "doc", "docx", "html", "link", "form", "review", "privacy", "Qwen4"],
+  "source_parent": "38ce1b4ca7a18d70903a6ef78bd816589f5c2267",
+  "format_ids": ["pdf", "doc", "docx", "html", "link", "form"],
+  "preference_ids": ["required", "preferred", "accepted"],
+  "unknown_state": "unspecified",
+  "scope": "local posting metadata and export preparation",
+  "source": "../../public/posting-format.mjs",
+  "model": "Astra source worker, exact served model unavailable",
+  "native_acceptance": "separate_receipt_required"
+}

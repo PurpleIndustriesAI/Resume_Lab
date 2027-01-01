@@ -2,6 +2,10 @@
 
 Resume creation and evidence review for Purple Industries and Violet Relay. MIT licensed, with no external runtime dependencies. A browser-based resume workspace with Expedient Employment integration.
 
+## Match the posting format
+
+[Posting format and export readiness](docs/Posting_Format/README.md) explains the new local format panel. Choose PDF, DOC, DOCX, HTML, link or form from actual posting evidence instead of treating every application as a Word document. Use the verified output route, preview the text, review the actual file, and retain known capability limits.
+
 ## Complete generation workflow
 
 ![Violet Relay Resume Lab complete generation workflow](docs/assets/workflow-loop-diagram.svg)
