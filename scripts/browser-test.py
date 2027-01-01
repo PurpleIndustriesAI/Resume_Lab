@@ -1,6 +1,6 @@
 # Optional integration test. Requires Python playwright and installed Chromium.
 import subprocess, time, json, os, urllib.request
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import Error as PlaywrightError, sync_playwright
 server=subprocess.Popen(['node','scripts/serve.mjs'],stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
 try:
     for _ in range(40):
@@ -10,7 +10,11 @@ try:
             break
         except OSError: time.sleep(.1)
     with sync_playwright() as pw:
-        browser=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),headless=True,args=['--no-sandbox'])
+        # OpenAI assistant (exact served model unavailable): require the Chromium sandbox.
+        try:
+            browser=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),headless=True,chromium_sandbox=True)
+        except PlaywrightError as exc:
+            raise RuntimeError('Sandboxed Chromium launch failed; run on a supported host with browser sandboxing available. No unsandboxed fallback is permitted.') from exc
         ctx=browser.new_context(accept_downloads=True,viewport={'width':1150,'height':900})
         page=ctx.new_page(); errors=[];requests=[]
         page.on('pageerror',lambda e: errors.append(str(e)))
